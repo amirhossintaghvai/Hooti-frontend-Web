@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --background: #e5e7eb;
+  --foreground: #111827;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111827;
+    --foreground: #e5e7eb;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "dana", Arial, Helvetica, sans-serif;
+}
+
+@font-face {
+  font-family: "dana";
+  src: url("../assets/fonts/dana/Dana-Regular.ttf") format("truetype");
+}
