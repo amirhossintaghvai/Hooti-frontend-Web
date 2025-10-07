@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useState } from "react";
 import Profile from "./Profile";
 import LoginLinks from "./LoginLinks";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-10 bg-white">
@@ -30,19 +32,25 @@ export default function Navbar() {
           <div className="flex gap-6">
             <Link
               href="/"
-              className="text-gray-700 hover:text-accent transition-colors"
+              className={`hover:text-accent transition-colors ${
+                pathname === "/" ? "text-accent" : "text-gray-700"
+              }`}
             >
               صفحه اصلی
             </Link>
             <Link
               href="/about"
-              className="text-gray-700 hover:text-accent transition-colors"
+              className={`hover:text-accent transition-colors ${
+                pathname === "/about" ? "text-accent" : "text-gray-700"
+              }`}
             >
               درباره ما
             </Link>
             <Link
               href="/pricing"
-              className="text-gray-700 hover:text-accent transition-colors"
+              className={`hover:text-accent transition-colors ${
+                pathname === "/pricing" ? "text-accent" : "text-gray-700"
+              }`}
             >
               خرید اشتراک
             </Link>
