@@ -91,7 +91,7 @@ const LatestBlogs = () => {
   const swiperRef = useRef<any>();
 
   return (
-    <section className="mt-28  py-8 bg-gray-50 rounded-xl shadow-lg">
+    <section className="mt-28  py-8 bg-white rounded-xl shadow-lg">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="mb-8">
@@ -171,18 +171,18 @@ const LatestBlogs = () => {
           >
             {blogPosts.map((post) => (
               <SwiperSlide key={post.id}>
-                <div className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full">
+                <div className="border border-gray-200 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full">
                   <div className="flex flex-col md:flex-row h-full">
                     {/* Right image */}
                     <div className="md:w-2/5">
-                      <div className="w-full h-48 md:h-full bg-gray-200 relative overflow-hidden">
+                      <div className="w-full h-48 md:h-full relative overflow-hidden">
                         <img
                           src={post.image}
                           alt={post.title}
                           className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                         />
                         <div className="absolute top-3 left-3">
-                          <span className="bg-white/90 text-accent text-xs px-2 py-1 rounded-full font-medium">
+                          <span className="bg-white text-accent text-xs px-2 py-1 rounded-full font-medium">
                             {post.category}
                           </span>
                         </div>
@@ -243,7 +243,7 @@ const LatestBlogs = () => {
           </div>
 
           {/* Pagination */}
-          <div className="swiper-pagination !relative !mt-8 !bottom-0"></div>
+          <div className="swiper-pagination !relative !mt-1 !bottom-0"></div>
         </div>
 
         {/* All blogs mobile */}
@@ -263,7 +263,7 @@ const LatestBlogs = () => {
         global
       >{`
         .blog-swiper {
-          padding: 10px 5px 0;
+          padding: 10px 5px 24px;
         }
 
         .swiper-pagination {
