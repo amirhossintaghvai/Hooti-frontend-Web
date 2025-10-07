@@ -259,7 +259,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
             exit="exit"
             className="flex flex-col justify-between bg-white dark:bg-gray-800 shadow-lg w-90 h-110 rounded-2xl mb-3"
           >
-            <div className="flex flex-row-reverse items-center justify-between bg-purple-700 py-2 px-1 rounded-t-2xl">
+            <div className="flex items-center justify-between bg-purple-700 py-2 px-1 rounded-t-2xl">
               <h2
                 dir="rtl"
                 className="text-md font-bold text-gray-200 m-1 pl-5"
@@ -270,11 +270,11 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                 <motion.button
                   whileTap={{ scale: 0.8 }}
                   onClick={handleClose}
-                  className="bg-red-600 hover:bg-red-600/50 rounded-full cursor-pointer"
+                  className="bg-red-500 hover:bg-red-500/50 rounded-full cursor-pointer"
                 >
                   <IoMdClose
                     size={22}
-                    className="text-gray-800"
+                    className="text-red-950"
                   />
                 </motion.button>
                 <motion.button
@@ -284,7 +284,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                 >
                   <FaRegWindowMinimize
                     size={15}
-                    className="-translate-y-[5px] text-gray-800"
+                    className="-translate-y-[5px] text-amber-950"
                   />
                 </motion.button>
                 <motion.button
@@ -293,7 +293,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                 >
                   <FaExpandAlt
                     size={15}
-                    className="text-gray-800"
+                    className="text-green-950"
                   />
                 </motion.button>
               </div>
@@ -319,7 +319,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                   {msg.sender === "bot" && (
                     <motion.div
                       whileHover={{ scale: 1.1 }}
-                      className="rounded-full bg-purple-100 p-2 text-purple-600 shadow-sm dark:bg-gray-600 dark:text-amber-50"
+                      className="rounded-full bg-purple-100 p-2 text-accent shadow-sm dark:bg-gray-600 dark:text-amber-50"
                     >
                       <SiRobotframework size={18} />
                     </motion.div>
@@ -330,7 +330,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                     dir="rtl"
                     className={`rounded-2xl px-4 py-2 shadow-[0_2px_10px_rgba(0,0,0,0.05)] ${
                       msg.sender === "user"
-                        ? "bg-purple-600 text-white"
+                        ? "bg-accent text-white"
                         : "bg-white border border-purple-100 text-gray-800 dark:bg-gray-500 dark:text-amber-50"
                     }`}
                   >
@@ -366,7 +366,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
             </div>
 
             {/* Typing form */}
-            <div className="flex flex-row-reverse justify-between border-t dark:bg-gray-900 rounded-b-2xl border-[#22222233] pt-2">
+            <div className="flex justify-between border-t dark:bg-gray-900 rounded-b-2xl border-[#22222233] pt-2 pr-2">
               <div className="pr-3 flex-1">
                 <textarea
                   dir="rtl"
@@ -382,22 +382,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                 />
               </div>
 
-              <div className="flex flex-row items-center space-x-3 pl-5 pb-3">
-                <motion.button
-                  whileTap={{ scale: 0.9 }}
-                  onClick={handleSend}
-                  className="bg-purple-700 hover:bg-purple-800 text-amber-50 px-2 py-1 rounded-md text-sm cursor-pointer"
-                >
-                  ارسال
-                </motion.button>
-
-                <input
-                  type="file"
-                  ref={fileInputRef}
-                  className="hidden"
-                  onChange={handleFileChange}
-                />
-
+              <div className="flex items-center space-x-3 pl-5 pb-3">
                 <motion.div whileTap={{ scale: 0.8 }}>
                   <RiAttachmentLine
                     size={20}
@@ -417,6 +402,21 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                     }`}
                   />
                 </motion.div>
+
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  className="hidden"
+                  onChange={handleFileChange}
+                />
+
+                <motion.button
+                  whileTap={{ scale: 0.9 }}
+                  onClick={handleSend}
+                  className="bg-accent hover:bg-accent/80 text-amber-50 px-2 py-1 rounded-md text-sm cursor-pointer"
+                >
+                  ارسال
+                </motion.button>
               </div>
             </div>
           </motion.div>
@@ -435,7 +435,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
             setOpenChat(true);
           }
         }}
-        className="w-14 h-14 cursor-pointer bg-gradient-to-bl from-violet-700 to-violet-500 text-white rounded-full shadow-lg flex items-center justify-center hover:from-violet-800 hover:to-violet-600 transition-colors"
+        className="size-14 outline-none cursor-pointer bg-accent text-white rounded-full shadow-lg flex items-center justify-center transition-colors"
       >
         {openChat ? (
           <motion.div
