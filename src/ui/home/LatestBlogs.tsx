@@ -91,7 +91,7 @@ const LatestBlogs = () => {
   const swiperRef = useRef<any>();
 
   return (
-    <section className="mt-28  py-8 bg-gray-50 rounded-xl">
+    <section className="mt-28  py-8 bg-gray-50 rounded-xl shadow-lg">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="mb-8">
