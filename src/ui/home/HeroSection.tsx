@@ -20,7 +20,7 @@ export default function HeroSection() {
       <div className="flex justify-center gap-4 mb-16">
         <Link
           href="/pricing"
-          className="bg-accent text-white px-8 py-4 rounded-lg font-semibold hover:bg-indigo-700 transition-colors"
+          className="bg-accent text-white px-8 py-4 rounded-lg font-semibold hover:bg-accent/80 transition-colors"
         >
           خرید اشتراک
         </Link>
