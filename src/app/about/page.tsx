@@ -190,7 +190,7 @@ export default function AboutPage() {
                 </p>
                 <Link
                   href="/contact"
-                  className="inline-block bg-accent text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition-colors"
+                  className="inline-block bg-accent text-white px-6 py-2 rounded-lg hover:bg-accent/80 transition-colors"
                 >
                   شروع گفتگو
                 </Link>
