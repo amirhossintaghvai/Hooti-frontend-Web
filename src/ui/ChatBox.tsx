@@ -41,7 +41,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const audioChunks = useRef<Blob[]>([]);
 
-  // انیمیشن‌ها
+  // انیمیشن‌ها - اصلاح شده
   const chatVariants = {
     hidden: {
       opacity: 0,
@@ -53,7 +53,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
       scale: 1,
       y: 0,
       transition: {
-        type: "spring",
+        type: "spring" as const, // اضافه کردن as const
         stiffness: 300,
         damping: 25,
       },
@@ -165,6 +165,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
       setMediaRecorder(recorder);
       setIsRecording(true);
     } catch (err) {
+      console.error("دسترسی به میکروفون داده نشد!", err);
       alert("دسترسی به میکروفون داده نشد!");
     }
   };
