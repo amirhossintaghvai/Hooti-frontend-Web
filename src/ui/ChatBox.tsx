@@ -7,13 +7,10 @@ import {
   FaRegWindowMinimize,
   FaPlay,
   FaPause,
-  FaExpandArrowsAlt,
 } from "react-icons/fa";
 import { IoMdClose } from "react-icons/io";
 import { RiAttachmentLine } from "react-icons/ri";
 import { MdFullscreenExit, MdOutlineKeyboardVoice } from "react-icons/md";
-import { FaArrowsToCircle } from "react-icons/fa6";
-import { CiMinimize1 } from "react-icons/ci";
 
 interface ButtonFloatProps {
   icon?: React.ReactNode;
