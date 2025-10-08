@@ -10,6 +10,7 @@ import {
   HiOutlineClock,
 } from "react-icons/hi";
 import { useRef } from "react";
+import { Swiper as SwiperType } from "swiper";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -88,10 +89,10 @@ const blogPosts: BlogPost[] = [
 ];
 
 const LatestBlogs = () => {
-  const swiperRef = useRef<any>();
+  const swiperRef = useRef<SwiperType | null>(null);
 
   return (
-    <section className="mt-28  py-8 bg-white rounded-xl shadow-lg">
+    <section className="mt-28 py-8 bg-white rounded-xl shadow-lg">
       <div className="container mx-auto px-4">
         {/* Header */}
         <div className="mb-8">
@@ -179,7 +180,7 @@ const LatestBlogs = () => {
                         <img
                           src={post.image}
                           alt={post.title}
-                          className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                          className="object-cover h-full transition-transform duration-300 hover:scale-105"
                         />
                         <div className="absolute top-3 left-3">
                           <span className="bg-white text-accent text-xs px-2 py-1 rounded-full font-medium">
@@ -227,7 +228,7 @@ const LatestBlogs = () => {
           </Swiper>
 
           {/* Mobile navigation buttons */}
-          <div className="flex md:hidden justify-center gap-4">
+          <div className="flex md:hidden justify-center gap-4 mt-4">
             <button
               onClick={() => swiperRef.current?.slidePrev()}
               className="cursor-pointer w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors border border-gray-200"
@@ -243,7 +244,7 @@ const LatestBlogs = () => {
           </div>
 
           {/* Pagination */}
-          <div className="swiper-pagination !relative !mt-1 !bottom-0"></div>
+          <div className="swiper-pagination !relative !mt-6 !bottom-0"></div>
         </div>
 
         {/* All blogs mobile */}
