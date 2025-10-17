@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import { useState } from "react";
 import { HiOutlineChevronDown } from "react-icons/hi";
 
@@ -35,7 +34,7 @@ export default function FAQ() {
   return (
     <section className="mt-28 pt-16 pb-8 bg-white rounded-xl shadow-lg">
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
+        <h2 className="text-2xl md:text-3xl font-bold text-center text-gray-900 mb-12">
           سوالات متداول
         </h2>
         <div className="max-w-3xl mx-auto">
@@ -48,7 +47,7 @@ export default function FAQ() {
                 className="w-full py-6 text-right flex justify-between items-center focus:outline-none cursor-pointer"
                 onClick={() => toggleAccordion(index)}
               >
-                <span className="text-lg font-semibold text-gray-800">
+                <span className="text-base md:text-lg font-semibold text-gray-800">
                   {item.question}
                 </span>
                 <HiOutlineChevronDown
@@ -64,7 +63,7 @@ export default function FAQ() {
                     : "max-h-0 opacity-0"
                 }`}
               >
-                <div className="pb-6 text-gray-600 leading-relaxed">
+                <div className="text-sm md:text-base pb-6 text-gray-600 leading-relaxed">
                   {item.answer}
                 </div>
               </div>
