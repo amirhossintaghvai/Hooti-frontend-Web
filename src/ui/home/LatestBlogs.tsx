@@ -98,7 +98,9 @@ const LatestBlogs = () => {
         <div className="mb-4 md:8">
           <div className="flex justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900">آخرین مقالات</h2>
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900">
+                آخرین مقالات
+              </h2>
               <p className="hidden md:block text-gray-600">
                 جدیدترین مطالب آموزشی و تحلیلی در زمینه چت بات و فروش آنلاین
               </p>
