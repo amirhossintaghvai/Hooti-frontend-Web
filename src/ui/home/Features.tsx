@@ -13,8 +13,8 @@ const featuresData = [
   },
   {
     icon: <HiOutlineClock className="size-6 stroke-accent" />,
-    title: "۲۴ ساعته",
-    content: "خدمات‌رسانی در تمام ساعات شبانه‌روز حتی در ایام تعطیل",
+    title: "۲۴/۷ ساعته",
+    content: "خدمات‌رسانی در تمام ساعات شبانه‌روز و هفت روز هفته",
   },
   {
     icon: <HiOutlineLightningBolt className="size-6 stroke-accent" />,
@@ -23,18 +23,18 @@ const featuresData = [
   },
   {
     icon: <HiOutlineChat className="size-6 stroke-accent" />,
-    title: "پاسخگویی هوشمند",
-    content: "پاسخگویی خودکار به سوالات متداول مشتریان در پیام‌رسان‌ها",
+    title: "داشبورد آماری پیشرفته",
+    content: "تحلیل زنده داده‌ها و گزارش‌گیری پیشرفته برای تصمیم‌گیری هوشمند",
   },
   {
     icon: <HiOutlineClock className="size-6 stroke-accent" />,
-    title: "۲۴ ساعته",
-    content: "خدمات‌رسانی در تمام ساعات شبانه‌روز حتی در ایام تعطیل",
+    title: "پاسخگویی چند پلتفرمی",
+    content: "مدیریت یکپارچه گفت‌وگوها در اینستاگرام و تلگرام",
   },
   {
     icon: <HiOutlineLightningBolt className="size-6 stroke-accent" />,
-    title: "سریع و دقیق",
-    content: "پاسخ‌دهی فوری و دقیق به سوالات مشتریان بدون تاخیر",
+    title: "شخصی‌سازی",
+    content: "سفارشی‌سازی کامل تمام بخش‌ها مطابق نیازهای کسب‌وکار شما",
   },
 ];
 
