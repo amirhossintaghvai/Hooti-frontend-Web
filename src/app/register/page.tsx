@@ -7,14 +7,15 @@ import {
   HiOutlineEye,
   HiOutlineEyeOff,
   HiOutlineLockClosed,
-  HiOutlineUser,
+  HiOutlinePhone,
 } from "react-icons/hi";
+import { FcGoogle } from "react-icons/fc";
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showRepeatPassword, setShowRepeatPassword] = useState(false);
   const [formData, setFormData] = useState({
-    username: "",
+    phone: "",
     password: "",
     repeatPassword: "",
   });
@@ -29,6 +30,11 @@ export default function LoginPage() {
     }, 2000);
   };
 
+  const handleGoogleLogin = () => {
+    // Login by google
+    console.log("Google login clicked");
+  };
+
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({
       ...prev,
@@ -37,15 +43,15 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen py-4 overflow-x-hidden bg-indigo-50 flex items-center justify-center ">
+    <div className="min-h-screen py-4 overflow-x-hidden bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="w-full max-w-md"
+        className="w-full max-w-md mx-4"
       >
         {/* Login card */}
-        <div className="bg-white backdrop-blur-lg rounded-2xl shadow-xl border border-black/20 p-8">
+        <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 p-8">
           {/* Header */}
           <div className="text-center mb-8">
             <motion.div
@@ -66,31 +72,31 @@ export default function LoginPage() {
             onSubmit={handleSubmit}
             className="space-y-4"
           >
-            {/* Username field */}
+            {/* Phone number field */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 }}
             >
               <label
-                htmlFor="username"
+                htmlFor="phone"
                 className="block text-sm font-medium text-gray-700 mb-2"
               >
                 نام کاربری
               </label>
               <div className="relative">
                 <input
-                  id="username"
-                  name="username"
+                  id="phone"
+                  name="phone"
                   type="text"
                   required
-                  value={formData.username}
+                  value={formData.phone}
                   onChange={handleChange}
-                  className="w-full px-4 pr-12 py-3 border border-gray-300 rounded-lg transition-all duration-200 bg-white/50 backdrop-blur-sm"
-                  placeholder="نام کاربری خود را وارد کنید"
+                  className="w-full px-4 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200 bg-white"
+                  placeholder="شماره تلفن خود را وارد کنید"
                 />
                 <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                  <HiOutlineUser className="size-5 text-gray-400" />
+                  <HiOutlinePhone className="size-5 text-gray-400" />
                 </div>
               </div>
             </motion.div>
@@ -119,7 +125,7 @@ export default function LoginPage() {
                   required
                   value={formData.password}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg  transition-all duration-200 bg-white/50 backdrop-blur-sm"
+                  className="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200 bg-white"
                   placeholder="رمز عبور خود را وارد کنید"
                 />
 
@@ -162,7 +168,7 @@ export default function LoginPage() {
                   required
                   value={formData.repeatPassword}
                   onChange={handleChange}
-                  className="w-full pl-4 py-3 pr-12 border border-gray-300 rounded-lg  transition-all duration-200 bg-white"
+                  className="w-full pl-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200 bg-white"
                   placeholder="رمز عبور خود را تکرار کنید"
                 />
 
@@ -188,7 +194,7 @@ export default function LoginPage() {
               transition={{ delay: 0.8 }}
               type="submit"
               disabled={isLoading}
-              className="w-full bg-accent hover:bg-accent/80 cursor-pointer text-white py-3 px-4 rounded-lg font-semibold  transition-all duration-200"
+              className="w-full bg-accent hover:bg-accent/80 cursor-pointer text-white py-3 px-4 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
             >
               {isLoading ? (
                 <div className="flex items-center justify-center">
@@ -201,10 +207,34 @@ export default function LoginPage() {
             </motion.button>
           </form>
 
+          {/* Divider */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
+            transition={{ delay: 0.9 }}
+            className="my-6 flex items-center"
+          >
+            <div className="flex-1 border-t border-gray-300"></div>
+            <span className="px-4 text-sm text-gray-500">یا</span>
+            <div className="flex-1 border-t border-gray-300"></div>
+          </motion.div>
+
+          {/* Google Login Button */}
+          <motion.button
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1 }}
+            onClick={handleGoogleLogin}
+            className="w-full bg-white border border-gray-300 hover:border-gray-400 hover:bg-gray-50 cursor-pointer text-gray-700 py-3 px-4 rounded-lg font-medium shadow-sm hover:shadow-md transition-all duration-200 flex items-center justify-center gap-3"
+          >
+            <FcGoogle className="size-5" />
+            <span>ادامه با گوگل</span>
+          </motion.button>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.1 }}
             className="mt-6"
           >
             <p className="text-center text-gray-600 text-sm">
