@@ -31,10 +31,10 @@ export default function NotFound() {
 
         {/* Error message */}
         <div className="mb-6">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
+          <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-4">
             صفحه مورد نظر پیدا نشد!
           </h1>
-          <p className="text-gray-600 text-lg leading-relaxed mb-2">
+          <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-2">
             متأسفانه صفحه‌ای که به دنبال آن هستید وجود ندارد، حذف شده یا آدرس آن
             تغییر کرده است.
           </p>
@@ -51,7 +51,7 @@ export default function NotFound() {
           href="/"
           className="w-max mx-auto bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-accent/80 transition-colors duration-200 flex items-center gap-2"
         >
-          <HiOutlineHome className="size-5" />
+          <HiOutlineHome className="text-sm sm:text-base size-5" />
           بازگشت به صفحه اصلی
         </Link>
 
