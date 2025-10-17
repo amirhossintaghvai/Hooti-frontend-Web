@@ -95,17 +95,15 @@ const LatestBlogs = () => {
     <section className="mt-28 py-8 bg-white rounded-xl shadow-lg">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-4 md:8">
           <div className="flex justify-between">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">
-                آخرین مقالات
-              </h2>
-              <p className="text-gray-600">
+              <h2 className="text-3xl font-bold text-gray-900">آخرین مقالات</h2>
+              <p className="hidden md:block text-gray-600">
                 جدیدترین مطالب آموزشی و تحلیلی در زمینه چت بات و فروش آنلاین
               </p>
             </div>
-            <div>
+            <div className="hidden md:block">
               <Link
                 href="/blog"
                 className="flex items-center gap-2 text-accent hover:text-accent/80 font-semibold transition-colors"
@@ -114,7 +112,7 @@ const LatestBlogs = () => {
                 <HiChevronLeft className="w-4 h-4" />
               </Link>
               {/* Navigation buttons */}
-              <div className="hidden md:flex justify-end gap-4 mt-4">
+              <div className="flex justify-end gap-4 mt-4">
                 <button
                   onClick={() => swiperRef.current?.slidePrev()}
                   className="cursor-pointer w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-colors border border-gray-200"
@@ -175,12 +173,12 @@ const LatestBlogs = () => {
                 <div className="border border-gray-200 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 h-full">
                   <div className="flex flex-col md:flex-row h-full">
                     {/* Right image */}
-                    <div className="md:w-2/5">
+                    <div className="w-full md:w-2/5">
                       <div className="w-full h-48 md:h-full relative overflow-hidden">
                         <img
                           src={post.image}
                           alt={post.title}
-                          className="object-cover h-full transition-transform duration-300 hover:scale-105"
+                          className="size-full object-cover transition-transform duration-300 hover:scale-105"
                         />
                         <div className="absolute top-3 left-3">
                           <span className="bg-white text-accent text-xs px-2 py-1 rounded-full font-medium">
@@ -227,6 +225,9 @@ const LatestBlogs = () => {
             ))}
           </Swiper>
 
+          {/* Pagination */}
+          <div className="swiper-pagination !relative !mt-6 !bottom-0"></div>
+
           {/* Mobile navigation buttons */}
           <div className="flex md:hidden justify-center gap-4 mt-4">
             <button
@@ -242,13 +243,10 @@ const LatestBlogs = () => {
               <HiChevronLeft className="w-6 h-6 text-accent" />
             </button>
           </div>
-
-          {/* Pagination */}
-          <div className="swiper-pagination !relative !mt-6 !bottom-0"></div>
         </div>
 
         {/* All blogs mobile */}
-        <div className="flex md:hidden justify-center mt-8">
+        <div className="flex md:hidden justify-center mt-4">
           <Link
             href="/blog"
             className="bg-accent text-white px-6 py-3 rounded-lg font-semibold hover:bg-accent/80 transition-colors flex items-center gap-2"
