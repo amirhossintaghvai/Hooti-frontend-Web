@@ -81,7 +81,7 @@ export default function LoginPage() {
                 htmlFor="phone"
                 className="block text-sm font-medium text-gray-700 mb-2"
               >
-                نام کاربری
+                شماره تلفن
               </label>
               <div className="relative">
                 <input
