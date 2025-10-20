@@ -33,6 +33,7 @@ export default function MobileNav({
     { href: "/", label: "صفحه اصلی" },
     { href: "/about", label: "درباره ما" },
     { href: "/pricing", label: "خرید اشتراک" },
+    { href: "/blog", label: "وبلاگ" },
   ];
 
   return (
