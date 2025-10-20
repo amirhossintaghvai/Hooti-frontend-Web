@@ -49,6 +49,14 @@ export default function DesktopNav({
           >
             خرید اشتراک
           </Link>
+          <Link
+            href="/blog"
+            className={`hover:text-accent transition-colors ${
+              pathname === "/blog" ? "text-accent" : "text-gray-700"
+            }`}
+          >
+            وبلاگ
+          </Link>
         </div>
       </div>
       <div>{isLoggedIn ? <Profile /> : <LoginLinks />}</div>
