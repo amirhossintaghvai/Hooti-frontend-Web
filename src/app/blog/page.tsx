@@ -17,144 +17,6 @@ interface BlogPost {
   authorImage: string;
 }
 
-const initialBlogPosts: BlogPost[] = [
-  {
-    id: 1,
-    title: "چگونه چت بات می‌تواند فروش آنلاین شما را افزایش دهد",
-    description:
-      "در این مقاله به بررسی تاثیر استفاده از چت بات هوشمند در افزایش نرخ تبدیل و بهبود تجربه مشتری می‌پردازیم و راهکارهای عملی ارائه می‌دهیم.",
-    image: "https://picsum.photos/600/400?random=1",
-    date: "۱۴۰۲/۱۰/۱۵",
-    readTime: "۵ دقیقه",
-    category: "فروش آنلاین",
-    author: "امیرحسین",
-    authorImage: "https://picsum.photos/100/100?random=10",
-  },
-  {
-    id: 2,
-    title: "۱۰ ویژگی ضروری برای یک چت بات فروشگاهی",
-    description:
-      "با مهمترین ویژگی‌هایی که یک چت بات فروشگاهی باید داشته باشد آشنا شوید و کسب و کار خود را متحول کنید.",
-    image: "https://picsum.photos/600/400?random=2",
-    date: "۱۴۰۲/۱۰/۱۲",
-    readTime: "۷ دقیقه",
-    category: "امکانات",
-    author: "سارا محمدی",
-    authorImage: "https://picsum.photos/100/100?random=11",
-  },
-  {
-    id: 3,
-    title: "هوش مصنوعی و آینده تجارت الکترونیک",
-    description:
-      "نقش هوش مصنوعی در تحول صنعت تجارت الکترونیک و چگونه می‌توانید از این فناوری بهره ببرید.",
-    image: "https://picsum.photos/600/400?random=3",
-    date: "۱۴۰۲/۱۰/۱۰",
-    readTime: "۸ دقیقه",
-    category: "هوش مصنوعی",
-    author: "رضا کریمی",
-    authorImage: "https://picsum.photos/100/100?random=12",
-  },
-  {
-    id: 4,
-    title: "راهنمای جامع انتخاب چت بات مناسب برای کسب و کار",
-    description:
-      "معیارهای مهم در انتخاب چت بات مناسب برای کسب و کار خود را بشناسید و بهترین تصمیم را بگیرید.",
-    image: "https://picsum.photos/600/400?random=4",
-    date: "۱۴۰۲/۱۰/۰۸",
-    readTime: "۶ دقیقه",
-    category: "راهنمایی",
-    author: "مریم حسینی",
-    authorImage: "https://picsum.photos/100/100?random=13",
-  },
-  {
-    id: 5,
-    title: "تجربه کاربری بهتر با چت بات هوشمند",
-    description:
-      "چگونه چت بات می‌تواند تجربه کاربری را بهبود بخشد و رضایت مشتریان را افزایش دهد.",
-    image: "https://picsum.photos/600/400?random=5",
-    date: "۱۴۰۲/۱۰/۰۵",
-    readTime: "۴ دقیقه",
-    category: "تجربه کاربری",
-    author: "علی نوری",
-    authorImage: "https://picsum.photos/100/100?random=14",
-  },
-  {
-    id: 6,
-    title: "بهینه‌سازی چت بات برای موبایل",
-    description:
-      "راهکارهای بهینه‌سازی چت بات برای کاربران موبایل و افزایش تعامل در دستگاه‌های همراه.",
-    image: "https://picsum.photos/600/400?random=6",
-    date: "۱۴۰۲/۱۰/۰۳",
-    readTime: "۵ دقیقه",
-    category: "موبایل",
-    author: "فاطمه زاهدی",
-    authorImage: "https://picsum.photos/100/100?random=15",
-  },
-  {
-    id: 7,
-    title: "امنیت در چت بات‌های هوشمند",
-    description:
-      "راهکارهای امنیتی برای محافظت از داده‌های کاربران در چت بات‌های هوشمند.",
-    image: "https://picsum.photos/600/400?random=7",
-    date: "۱۴۰۲/۱۰/۰۱",
-    readTime: "۶ دقیقه",
-    category: "امنیت",
-    author: "محمد رضایی",
-    authorImage: "https://picsum.photos/100/100?random=16",
-  },
-  {
-    id: 8,
-    title: "تحلیل عملکرد چت بات با هوش مصنوعی",
-    description:
-      "چگونه با استفاده از هوش مصنوعی عملکرد چت بات خود را تحلیل و بهبود دهید.",
-    image: "https://picsum.photos/600/400?random=8",
-    date: "۱۴۰۲/۰۹/۲۸",
-    readTime: "۷ دقیقه",
-    category: "تحلیل داده",
-    author: "نازنین جعفری",
-    authorImage: "https://picsum.photos/100/100?random=17",
-  },
-];
-
-const additionalPosts: BlogPost[] = [
-  {
-    id: 9,
-    title: "پیاده‌سازی چت بات در وبسایت وردپرس",
-    description:
-      "آموزش کامل پیاده‌سازی چت بات هوشمند در وبسایت‌های وردپرسی با استفاده از پلاگین‌های رایگان.",
-    image: "https://picsum.photos/600/400?random=9",
-    date: "۱۴۰۲/۰۹/۲۵",
-    readTime: "۵ دقیقه",
-    category: "آموزش",
-    author: "حسین احمدی",
-    authorImage: "https://picsum.photos/100/100?random=18",
-  },
-  {
-    id: 10,
-    title: "مقایسه چت بات‌های ایرانی و خارجی",
-    description:
-      "بررسی مزایا و معایب چت بات‌های داخلی در مقایسه با نمونه‌های خارجی و انتخاب بهترین گزینه.",
-    image: "https://picsum.photos/600/400?random=10",
-    date: "۱۴۰۲/۰۹/۲۰",
-    readTime: "۸ دقیقه",
-    category: "مقایسه",
-    author: "لیلا رضوی",
-    authorImage: "https://picsum.photos/100/100?random=19",
-  },
-  {
-    id: 11,
-    title: "چت بات و سئو: چگونه رتبه سایت را بهبود دهیم",
-    description:
-      "تاثیر استفاده از چت بات بر روی سئو سایت و راهکارهای بهینه‌سازی برای موتورهای جستجو.",
-    image: "https://picsum.photos/600/400?random=11",
-    date: "۱۴۰۲/۰۹/۱۵",
-    readTime: "۶ دقیقه",
-    category: "سئو",
-    author: "محمدجواد",
-    authorImage: "https://picsum.photos/100/100?random=20",
-  },
-];
-
 const categories = [
   "همه مقالات",
   "فروش آنلاین",
@@ -169,17 +31,43 @@ const categories = [
 ];
 
 export default function BlogPage() {
-  const [posts, setPosts] = useState<BlogPost[]>(initialBlogPosts);
-  const [filteredPosts, setFilteredPosts] =
-    useState<BlogPost[]>(initialBlogPosts);
+  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const [filteredPosts, setFilteredPosts] = useState<BlogPost[]>([]);
   const [selectedCategory, setSelectedCategory] = useState("همه مقالات");
   const [searchQuery, setSearchQuery] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [hasMore, setHasMore] = useState(true);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // Intialize blogs
+  useEffect(function () {
+    async function fetchData() {
+      setIsLoading(true);
+      try {
+        const res = await fetch(`http://localhost:3000/api/blog?page=1`);
+        if (!res.ok) throw new Error("Failed to fetch");
+        const data = await res.json();
+        setPosts(data.posts);
+        setFilteredPosts(data.posts);
+        setHasMore(data.hasMore);
+      } catch (error) {
+        console.error("Error fetching posts:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    fetchData();
+  }, []);
 
   // Filter blogs by category
-  const handleCategoryFilter = (category: string) => {
+  const handleCategoryFilter = async (category: string) => {
     setSelectedCategory(category);
+    const res = await fetch(
+      `http://localhost:3000/api/blog?page=${currentPage}&category=${category}`
+    );
+    const data = await res.json();
+    setHasMore(data.hasMore);
 
     if (category === "همه مقالات") {
       setFilteredPosts(posts);
@@ -203,51 +91,60 @@ export default function BlogPage() {
         setFilteredPosts(filtered);
       }
     } else {
-      // Search in title | description | categoriy | author
+      // Search in title, description, category, author
       const searchResults = posts.filter(
         (post) =>
-          post.title.includes(query) ||
-          post.description.includes(query) ||
-          post.category.includes(query) ||
-          post.author.includes(query)
+          post.title.toLowerCase().includes(query.toLowerCase()) ||
+          post.description.toLowerCase().includes(query.toLowerCase()) ||
+          post.category.toLowerCase().includes(query.toLowerCase()) ||
+          post.author.toLowerCase().includes(query.toLowerCase())
       );
       setFilteredPosts(searchResults);
     }
   };
 
-  // Load more
-  const loadMorePosts = () => {
+  // Load more blogs
+  const loadMorePosts = async () => {
+    if (isLoading) return;
+
     setIsLoading(true);
 
-    // Delay
-    setTimeout(() => {
-      const newPosts = [...posts, ...additionalPosts.slice(0, 3)];
+    try {
+      const nextPage = currentPage + 1;
+      const res = await fetch(
+        `http://localhost:3000/api/blog?page=${nextPage}&category=${selectedCategory}`
+      );
 
-      setPosts(newPosts);
+      if (!res.ok) throw new Error("Failed to fetch more posts");
 
-      // Update filtered list
-      if (selectedCategory === "همه مقالات") {
-        setFilteredPosts(newPosts);
+      const data = await res.json();
+
+      if (data.posts && data.posts.length > 0) {
+        const newPosts = [...posts, ...data.posts];
+        setPosts(newPosts);
+
+        // Update filtered list
+        if (selectedCategory === "همه مقالات") {
+          setFilteredPosts(newPosts);
+        } else {
+          const filtered = newPosts.filter(
+            (post) => post.category === selectedCategory
+          );
+          setFilteredPosts(filtered);
+        }
+
+        setCurrentPage(nextPage);
+        setHasMore(data.hasMore);
       } else {
-        const filtered = newPosts.filter(
-          (post) => post.category === selectedCategory
-        );
-        setFilteredPosts(filtered);
-      }
-
-      setIsLoading(false);
-
-      // Disable button when all of blogs are loaded
-      if (newPosts.length >= initialBlogPosts.length + additionalPosts.length) {
         setHasMore(false);
       }
-    }, 1000);
+    } catch (error) {
+      console.error("Error loading more posts:", error);
+      setHasMore(false);
+    } finally {
+      setIsLoading(false);
+    }
   };
-
-  // Initialize
-  useEffect(() => {
-    setFilteredPosts(initialBlogPosts);
-  }, []);
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -277,11 +174,11 @@ export default function BlogPage() {
                 placeholder="جستجو در مقالات..."
                 value={searchQuery}
                 onChange={(e) => handleSearch(e.target.value)}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg"
               />
-              <div className="absolute left-3 top-1/2 transform -translate-y-1/2">
+              <div className="absolute left-3 top-0 bottom-0 my-auto size-5">
                 <svg
-                  className="w-5 h-5 text-gray-400"
+                  className="text-gray-400"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -322,7 +219,12 @@ export default function BlogPage() {
 
       {/* Main content */}
       <div className="container mx-auto px-4 py-12">
-        {filteredPosts.length === 0 ? (
+        {isLoading && posts.length === 0 ? (
+          <div className="text-center py-12">
+            <div className="w-8 h-8 border-2 border-accent border-t-transparent rounded-full animate-spin mx-auto"></div>
+            <p className="text-gray-500 mt-4">در حال بارگذاری مقالات...</p>
+          </div>
+        ) : filteredPosts.length === 0 ? (
           <div className="text-center py-12">
             <div className="text-gray-400 text-6xl mb-4">🔍</div>
             <h3 className="text-xl font-semibold text-gray-600 mb-2">
