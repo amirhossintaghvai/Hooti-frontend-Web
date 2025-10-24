@@ -4,6 +4,7 @@ import {
   HiOutlineClock,
   HiOutlineLightningBolt,
 } from "react-icons/hi";
+import { FaChartLine, FaSyncAlt, FaUserCog } from "react-icons/fa";
 
 const featuresData = [
   {
@@ -22,17 +23,17 @@ const featuresData = [
     content: "پاسخ‌دهی فوری و دقیق به سوالات مشتریان بدون تاخیر",
   },
   {
-    icon: <HiOutlineChat className="size-6 stroke-accent" />,
+    icon: <FaChartLine className="size-6 fill-accent" />,
     title: "داشبورد آماری پیشرفته",
     content: "تحلیل زنده داده‌ها و گزارش‌گیری پیشرفته برای تصمیم‌گیری هوشمند",
   },
   {
-    icon: <HiOutlineClock className="size-6 stroke-accent" />,
+    icon: <FaSyncAlt className="size-6 text-accent" />,
     title: "پاسخگویی چند پلتفرمی",
-    content: "مدیریت یکپارچه گفت‌وگوها در اینستاگرام و تلگرام",
+    content: "مدیریت یکپارچه گفت‌وگوها در اینستاگرام ، تلگرام و واتساپ",
   },
   {
-    icon: <HiOutlineLightningBolt className="size-6 stroke-accent" />,
+    icon: <FaUserCog className="size-6 text-accent" />,
     title: "شخصی‌سازی",
     content: "سفارشی‌سازی کامل تمام بخش‌ها مطابق نیازهای کسب‌وکار شما",
   },
