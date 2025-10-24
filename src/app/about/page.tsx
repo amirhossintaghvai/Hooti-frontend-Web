@@ -24,7 +24,6 @@ export default function AboutPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const modalRef = useRef<HTMLDivElement>(null);
 
-  // تبدیل اعداد فارسی/عربی به انگلیسی
   const normalizePhoneNumber = (phone: string): string => {
     const persianToEnglish: { [key: string]: string } = {
       "۰": "0",
@@ -151,7 +150,7 @@ export default function AboutPage() {
 
     if (isConsultationModalOpen) {
       document.addEventListener("mousedown", handleClickOutside);
-      document.body.style.overflow = "hidden"; // جلوگیری از اسکرول پس‌زمینه
+      document.body.style.overflow = "hidden";
     }
 
     return () => {
