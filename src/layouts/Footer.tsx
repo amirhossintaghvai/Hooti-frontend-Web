@@ -146,7 +146,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row justify-between items-center">
             <div className="text-center md:text-right mb-4 md:mb-0">
               <p className="text-gray-600 text-sm">
-                © ۱۴۰۴ هوتی بات. تمام حقوق محفوظ است.
+                © ۱۴۰۴. تمامی حقوق برای هوتی بات محفوظ است.
               </p>
             </div>
             <div className="flex gap-6">
