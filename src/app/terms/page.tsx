@@ -108,7 +108,7 @@ export default function TermsOfService() {
             <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 shadow-lg border border-white/20 max-w-2xl mx-auto">
               <p className="text-gray-700 text-lg mb-3">
                 آخرین به‌روزرسانی:{" "}
-                <span className="font-semibold text-accent">مهر ۱۴۰۴</span>
+                <span className="font-semibold text-accent">آبان ۱۴۰۴</span>
               </p>
               <p className="text-gray-600">
                 لطفاً قبل از استفاده از خدمات، این شرایط را با دقت مطالعه کنید.
@@ -573,7 +573,7 @@ export default function TermsOfService() {
 
                     <div className="mt-6 pt-6 border-t border-white/20">
                       <p className="text-white/80 text-sm text-center">
-                        آخرین به‌روزرسانی: مهر ۱۴۰۴
+                        آخرین به‌روزرسانی: آبان ۱۴۰۴
                       </p>
                     </div>
                   </div>
