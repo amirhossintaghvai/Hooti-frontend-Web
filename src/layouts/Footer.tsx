@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { SiAparat, SiInstagram, SiTelegram, SiWhatsapp } from "react-icons/si";
 
@@ -147,7 +146,19 @@ export default function Footer() {
             <h3 className="text-lg font-bold text-gray-900 mb-4">
               نماد اعتماد
             </h3>
-            <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=662931&Code=OlOuhuHT7L9jBt21cniBUPjA5u8b5I6o'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=662931&Code=OlOuhuHT7L9jBt21cniBUPjA5u8b5I6o' alt='' style='cursor:pointer' code='OlOuhuHT7L9jBt21cniBUPjA5u8b5I6o'></a>
+            <a
+              referrerPolicy="origin"
+              target="_blank"
+              href="https://trustseal.enamad.ir/?id=662931&Code=OlOuhuHT7L9jBt21cniBUPjA5u8b5I6o"
+            >
+              <img
+                referrerPolicy="origin"
+                src="https://trustseal.enamad.ir/logo.aspx?id=662931&Code=OlOuhuHT7L9jBt21cniBUPjA5u8b5I6o"
+                alt=""
+                style={{ cursor: "pointer" }}
+                code="OlOuhuHT7L9jBt21cniBUPjA5u8b5I6o"
+              />
+            </a>
           </div>
         </div>
 
