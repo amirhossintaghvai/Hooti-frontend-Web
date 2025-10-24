@@ -64,16 +64,16 @@ export default function Footer() {
                 صفحه اصلی
               </Link>
               <Link
-                href="/about"
-                className="block text-gray-600 hover:text-accent transition-colors"
-              >
-                درباره ما
-              </Link>
-              <Link
                 href="/pricing"
                 className="block text-gray-600 hover:text-accent transition-colors"
               >
                 خرید اشتراک
+              </Link>
+              <Link
+                href="/about"
+                className="block text-gray-600 hover:text-accent transition-colors"
+              >
+                درباره ما
               </Link>
               <Link
                 href="/blog"
