@@ -573,7 +573,7 @@ export default function TermsOfService() {
 
                     <div className="mt-6 pt-6 border-t border-white/20">
                       <p className="text-white/80 text-sm text-center">
-                        آخرین به‌روزرسانی: آبان ۱۴۰۴
+                        آخرین به‌روزرسانی: مهر ۱۴۰۴
                       </p>
                     </div>
                   </div>
