@@ -162,12 +162,6 @@ export default function Footer() {
               >
                 شرایط استفاده
               </Link>
-              <Link
-                href="/sitemap"
-                className="text-gray-600 hover:text-accent text-sm transition-colors"
-              >
-                نقشه سایت
-              </Link>
             </div>
           </div>
         </div>
