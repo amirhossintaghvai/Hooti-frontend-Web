@@ -31,8 +31,8 @@ export default function MobileNav({
 
   const navLinks = [
     { href: "/", label: "صفحه اصلی" },
-    { href: "/about", label: "درباره ما" },
     { href: "/pricing", label: "خرید اشتراک" },
+    { href: "/about", label: "درباره ما" },
     { href: "/blog", label: "وبلاگ" },
   ];
 
