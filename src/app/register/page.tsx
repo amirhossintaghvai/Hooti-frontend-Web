@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -8,38 +8,302 @@ import {
   HiOutlineEyeOff,
   HiOutlineLockClosed,
   HiOutlinePhone,
+  HiOutlineRefresh,
 } from "react-icons/hi";
 import { FcGoogle } from "react-icons/fc";
 
-export default function LoginPage() {
+export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showRepeatPassword, setShowRepeatPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [captchaCode, setCaptchaCode] = useState("");
+  const [userCaptchaInput, setUserCaptchaInput] = useState("");
+  const [captchaError, setCaptchaError] = useState("");
+  const [phoneError, setPhoneError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
   const [formData, setFormData] = useState({
     phone: "",
     password: "",
     repeatPassword: "",
   });
-  const [isLoading, setIsLoading] = useState(false);
+
+  // Generate captcha on component mount
+  useEffect(() => {
+    generateCaptcha();
+  }, []);
+
+  // Convert Persian/Arabic numbers to English
+  const normalizePhoneNumber = (phone: string): string => {
+    const persianToEnglish: { [key: string]: string } = {
+      "۰": "0",
+      "۱": "1",
+      "۲": "2",
+      "۳": "3",
+      "۴": "4",
+      "۵": "5",
+      "۶": "6",
+      "۷": "7",
+      "۸": "8",
+      "۹": "9",
+      "٠": "0",
+      "١": "1",
+      "٢": "2",
+      "٣": "3",
+      "٤": "4",
+      "٥": "5",
+      "٦": "6",
+      "٧": "7",
+      "٨": "8",
+      "٩": "9",
+    };
+
+    return phone
+      .split("")
+      .map((char) => persianToEnglish[char] || char)
+      .join("");
+  };
+
+  // Phone number validation
+  const validatePhoneNumber = (
+    phone: string
+  ): { isValid: boolean; message: string } => {
+    const normalizedPhone = normalizePhoneNumber(phone);
+    const cleanPhone = normalizedPhone.replace(/[\s\-\(\)]/g, "");
+
+    if (cleanPhone.length !== 11) {
+      return {
+        isValid: false,
+        message: "شماره موبایل باید ۱۱ رقمی باشد",
+      };
+    }
+
+    if (!cleanPhone.startsWith("09")) {
+      return {
+        isValid: false,
+        message: "شماره موبایل باید با 09 شروع شود",
+      };
+    }
+
+    if (!/^\d+$/.test(cleanPhone)) {
+      return {
+        isValid: false,
+        message: "شماره موبایل باید فقط شامل اعداد باشد",
+      };
+    }
+
+    return { isValid: true, message: "" };
+  };
+
+  // Password validation
+  const validatePassword = (
+    password: string,
+    repeatPassword: string
+  ): { isValid: boolean; message: string } => {
+    if (password.length < 6) {
+      return {
+        isValid: false,
+        message: "رمز عبور باید حداقل ۶ کاراکتر باشد",
+      };
+    }
+
+    if (password !== repeatPassword) {
+      return {
+        isValid: false,
+        message: "رمز عبور و تکرار آن مطابقت ندارند",
+      };
+    }
+
+    return { isValid: true, message: "" };
+  };
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    const normalizedValue = normalizePhoneNumber(value);
+
+    setFormData((prev) => ({
+      ...prev,
+      phone: normalizedValue,
+    }));
+
+    // Real-time validation
+    if (value.trim() !== "") {
+      const validation = validatePhoneNumber(normalizedValue);
+      setPhoneError(validation.message);
+    } else {
+      setPhoneError("");
+    }
+  };
+
+  const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    // Real-time password validation
+    if (name === "password" || name === "repeatPassword") {
+      const passwordValidation = validatePassword(
+        name === "password" ? value : formData.password,
+        name === "repeatPassword" ? value : formData.repeatPassword
+      );
+      setPasswordError(passwordValidation.message);
+    }
+  };
+
+  const generateCaptcha = () => {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let captcha = "";
+    for (let i = 0; i < 6; i++) {
+      captcha += chars[Math.floor(Math.random() * chars.length)];
+    }
+    setCaptchaCode(captcha);
+    setUserCaptchaInput("");
+    setCaptchaError("");
+
+    drawCaptchaOnCanvas(captcha);
+  };
+
+  const drawCaptchaOnCanvas = (text: string) => {
+    if (!canvasRef.current) return;
+
+    const canvas = canvasRef.current;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const width = canvas.width;
+    const height = canvas.height;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const gradient = ctx.createLinearGradient(0, 0, width, height);
+    gradient.addColorStop(0, "#f8fafc");
+    gradient.addColorStop(1, "#e2e8f0");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+
+    // Add noise
+    for (let i = 0; i < 80; i++) {
+      ctx.fillStyle = `rgba(${Math.random() * 100}, ${Math.random() * 100}, ${
+        Math.random() * 100
+      }, ${Math.random() * 0.3})`;
+      ctx.fillRect(
+        Math.random() * width,
+        Math.random() * height,
+        Math.random() * 2 + 1,
+        Math.random() * 2 + 1
+      );
+    }
+
+    ctx.strokeStyle = "rgba(100, 100, 100, 0.2)";
+    ctx.lineWidth = 0.5;
+
+    // Add wave lines
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      ctx.moveTo(0, Math.random() * height);
+      for (let j = 0; j < width; j += 10) {
+        ctx.lineTo(j, Math.sin(j * 0.05 + i) * 5 + (height / 3) * (i + 1));
+      }
+      ctx.stroke();
+    }
+
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    // Draw text with different styles for each character
+    for (let i = 0; i < text.length; i++) {
+      const char = text[i];
+      const x = (width / (text.length + 1)) * (i + 1);
+      const y = height / 2 + (Math.random() - 0.5) * 8;
+
+      ctx.save();
+      ctx.translate(x, y);
+
+      const angle = (Math.random() - 0.5) * 0.4;
+      ctx.rotate(angle);
+
+      const fontSize = Math.random() * 8 + 22;
+      ctx.font = `bold ${fontSize}px Arial`;
+
+      ctx.fillStyle = `rgb(${Math.random() * 100 + 50}, ${
+        Math.random() * 100 + 50
+      }, ${Math.random() * 100 + 50})`;
+
+      ctx.shadowColor = "rgba(0, 0, 0, 0.3)";
+      ctx.shadowBlur = 2;
+      ctx.shadowOffsetX = 1;
+      ctx.shadowOffsetY = 1;
+
+      ctx.fillText(char, 0, 0);
+      ctx.restore();
+    }
+
+    // Add diagonal lines
+    ctx.strokeStyle = "rgba(150, 150, 150, 0.3)";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i < 5; i++) {
+      ctx.beginPath();
+      ctx.moveTo(Math.random() * width, Math.random() * height);
+      ctx.lineTo(Math.random() * width, Math.random() * height);
+      ctx.stroke();
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Validate phone number
+    const phoneValidation = validatePhoneNumber(formData.phone);
+    if (!phoneValidation.isValid) {
+      setPhoneError(phoneValidation.message);
+      return;
+    }
+
+    // Validate password
+    const passwordValidation = validatePassword(
+      formData.password,
+      formData.repeatPassword
+    );
+    if (!passwordValidation.isValid) {
+      setPasswordError(passwordValidation.message);
+      return;
+    }
+
+    // Validate captcha
+    if (userCaptchaInput.toUpperCase() !== captchaCode.toUpperCase()) {
+      setCaptchaError("کد امنیتی وارد شده صحیح نیست");
+      generateCaptcha();
+      return;
+    }
+
     setIsLoading(true);
     setTimeout(() => {
-      console.log("Login attempt:", formData);
       setIsLoading(false);
+      console.log("Registration submitted:", {
+        ...formData,
+        normalizedPhone: normalizePhoneNumber(formData.phone),
+      });
+      alert("حساب کاربری با موفقیت ایجاد شد!");
     }, 2000);
   };
 
   const handleGoogleLogin = () => {
-    // Login by google
     console.log("Google login clicked");
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData((prev) => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
+  const formatPhoneDisplay = (phone: string): string => {
+    const cleanPhone = phone.replace(/[\s\-\(\)]/g, "");
+    if (cleanPhone.length <= 4) return cleanPhone;
+    if (cleanPhone.length <= 7)
+      return `${cleanPhone.slice(0, 4)} ${cleanPhone.slice(4)}`;
+    return `${cleanPhone.slice(0, 4)} ${cleanPhone.slice(
+      4,
+      7
+    )} ${cleanPhone.slice(7)}`;
   };
 
   return (
@@ -50,7 +314,7 @@ export default function LoginPage() {
         transition={{ duration: 0.6 }}
         className="w-full max-w-md mx-4"
       >
-        {/* Login card */}
+        {/* Register card */}
         <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 p-8">
           {/* Header */}
           <div className="text-center mb-8">
@@ -67,7 +331,7 @@ export default function LoginPage() {
             <p className="text-gray-600">لطفا حساب کاربری خود را بسازید</p>
           </div>
 
-          {/* Login form */}
+          {/* Register form */}
           <form
             onSubmit={handleSubmit}
             className="space-y-4"
@@ -90,15 +354,51 @@ export default function LoginPage() {
                   name="phone"
                   type="text"
                   required
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className="w-full px-4 pr-12 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200 bg-white"
-                  placeholder="شماره تلفن خود را وارد کنید"
+                  value={formatPhoneDisplay(formData.phone)}
+                  onChange={handlePhoneChange}
+                  className={`w-full px-4 pr-12 py-3 border rounded-lg ${
+                    phoneError ? "border-red-500" : "border-gray-300"
+                  }`}
+                  placeholder="۰۹۱۲-XXX-XXXX"
+                  dir="ltr"
+                  maxLength={13}
                 />
                 <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
                   <HiOutlinePhone className="size-5 text-gray-400" />
                 </div>
               </div>
+              {phoneError && (
+                <p className="text-red-500 text-sm mt-1 flex items-center">
+                  <svg
+                    className="w-4 h-4 ml-1"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  {phoneError}
+                </p>
+              )}
+              {!phoneError && formData.phone && (
+                <p className="text-green-600 text-sm mt-1 flex items-center">
+                  <svg
+                    className="w-4 h-4 ml-1"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
+                  >
+                    <path
+                      fillRule="evenodd"
+                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                      clipRule="evenodd"
+                    />
+                  </svg>
+                  شماره موبایل معتبر است
+                </p>
+              )}
             </motion.div>
 
             {/* Password field */}
@@ -124,12 +424,11 @@ export default function LoginPage() {
                   type={showPassword ? "text" : "password"}
                   required
                   value={formData.password}
-                  onChange={handleChange}
-                  className="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200 bg-white"
+                  onChange={handlePasswordChange}
+                  className="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg"
                   placeholder="رمز عبور خود را وارد کنید"
                 />
 
-                {/* Toggle password view */}
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
@@ -148,10 +447,10 @@ export default function LoginPage() {
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.6 }}
+              transition={{ delay: 0.5 }}
             >
               <label
-                htmlFor="password"
+                htmlFor="repeatPassword"
                 className="block text-sm font-medium text-gray-700 mb-2"
               >
                 تکرار رمز عبور
@@ -167,12 +466,11 @@ export default function LoginPage() {
                   type={showRepeatPassword ? "text" : "password"}
                   required
                   value={formData.repeatPassword}
-                  onChange={handleChange}
-                  className="w-full pl-4 py-3 pr-12 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200 bg-white"
+                  onChange={handlePasswordChange}
+                  className="w-full pl-4 py-3 pr-12 border border-gray-300 rounded-lg"
                   placeholder="رمز عبور خود را تکرار کنید"
                 />
 
-                {/* Toggle password view */}
                 <button
                   type="button"
                   onClick={() => setShowRepeatPassword(!showRepeatPassword)}
@@ -185,6 +483,72 @@ export default function LoginPage() {
                   )}
                 </button>
               </div>
+              {passwordError && (
+                <p className="text-red-500 text-sm mt-1">{passwordError}</p>
+              )}
+              {!passwordError &&
+                formData.password &&
+                formData.repeatPassword &&
+                formData.password === formData.repeatPassword && (
+                  <p className="text-green-600 text-sm mt-1 flex items-center">
+                    <svg
+                      className="w-4 h-4 ml-1"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    رمز عبور مطابقت دارد
+                  </p>
+                )}
+            </motion.div>
+
+            {/* Captcha */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.6 }}
+            >
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                کد امنیتی
+              </label>
+              <div className="flex gap-3 items-center">
+                <div className="flex-1 flex justify-center">
+                  <canvas
+                    ref={canvasRef}
+                    width={150}
+                    height={50}
+                    className="border border-gray-300 rounded-lg bg-gray-50 cursor-pointer"
+                    onClick={generateCaptcha}
+                    title="کلیک برای تغییر کد"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={generateCaptcha}
+                  className="p-2 text-gray-500 hover:text-gray-700 transition-colors"
+                  title="تغییر کد امنیتی"
+                >
+                  <HiOutlineRefresh className="size-5" />
+                </button>
+              </div>
+              <div className="mt-2">
+                <input
+                  type="text"
+                  value={userCaptchaInput}
+                  onChange={(e) => setUserCaptchaInput(e.target.value)}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg"
+                  placeholder="کد نمایش داده شده را وارد کنید"
+                  dir="ltr"
+                />
+                {captchaError && (
+                  <p className="text-red-500 text-sm mt-1">{captchaError}</p>
+                )}
+              </div>
             </motion.div>
 
             {/* Register button */}
@@ -193,8 +557,8 @@ export default function LoginPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8 }}
               type="submit"
-              disabled={isLoading}
-              className="w-full bg-accent hover:bg-accent/80 cursor-pointer text-white py-3 px-4 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+              disabled={isLoading || !!phoneError || !!passwordError}
+              className="w-full bg-accent hover:bg-accent/80 cursor-pointer text-white py-3 px-4 rounded-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isLoading ? (
                 <div className="flex items-center justify-center">
