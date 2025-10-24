@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SiAparat, SiInstagram, SiTelegram } from "react-icons/si";
+import { SiAparat, SiInstagram, SiTelegram, SiWhatsapp } from "react-icons/si";
 
 export default function Footer() {
   return (
@@ -109,26 +109,36 @@ export default function Footer() {
               شبکه‌های اجتماعی
             </h3>
             <div className="flex gap-3">
-              <a
-                href="#"
+              <Link
+                target="_blank"
+                href="https://www.instagram.com/hootibot.ir"
                 className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-indigo-100 transition-colors"
               >
                 <SiInstagram className="size-5 text-gray-600" />
-              </a>
+              </Link>
 
-              <a
-                href="#"
+              <Link
+                target="_blank"
+                href="https://t.me/hootibot_ir"
                 className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-indigo-100 transition-colors"
               >
                 <SiTelegram className="size-5 text-gray-600" />
-              </a>
+              </Link>
 
-              <a
-                href="#"
+              <Link
+                target="_blank"
+                href="https://aparat.com/hootibot"
                 className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-indigo-100 transition-colors"
               >
                 <SiAparat className="size-5 text-gray-600" />
-              </a>
+              </Link>
+              <Link
+                target="_blank"
+                href="https://wa.me/989025697264"
+                className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center hover:bg-indigo-100 transition-colors"
+              >
+                <SiWhatsapp className="size-5 text-gray-600" />
+              </Link>
             </div>
           </div>
 
