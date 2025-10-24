@@ -1,15 +1,176 @@
+"use client";
+
 import Footer from "@/layouts/Footer";
 import Navbar from "@/layouts/Navbar/Navbar";
 import Link from "next/link";
+import { useState, useRef, useEffect } from "react";
 import {
   HiCheck,
   HiOutlineLightningBolt,
   HiOutlineMail,
   HiOutlinePhone,
+  HiOutlineX,
 } from "react-icons/hi";
 import { RiTelegram2Line } from "react-icons/ri";
 
 export default function AboutPage() {
+  const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    phone: "",
+  });
+  const [phoneError, setPhoneError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const modalRef = useRef<HTMLDivElement>(null);
+
+  // تبدیل اعداد فارسی/عربی به انگلیسی
+  const normalizePhoneNumber = (phone: string): string => {
+    const persianToEnglish: { [key: string]: string } = {
+      "۰": "0",
+      "۱": "1",
+      "۲": "2",
+      "۳": "3",
+      "۴": "4",
+      "۵": "5",
+      "۶": "6",
+      "۷": "7",
+      "۸": "8",
+      "۹": "9",
+      "٠": "0",
+      "١": "1",
+      "٢": "2",
+      "٣": "3",
+      "٤": "4",
+      "٥": "5",
+      "٦": "6",
+      "٧": "7",
+      "٨": "8",
+      "٩": "9",
+    };
+
+    return phone
+      .split("")
+      .map((char) => persianToEnglish[char] || char)
+      .join("");
+  };
+
+  // Phone numbr validation
+  const validatePhoneNumber = (
+    phone: string
+  ): { isValid: boolean; message: string } => {
+    const normalizedPhone = normalizePhoneNumber(phone);
+    const cleanPhone = normalizedPhone.replace(/[\s\-\(\)]/g, "");
+
+    if (cleanPhone.length !== 11) {
+      return {
+        isValid: false,
+        message: "شماره موبایل باید ۱۱ رقمی باشد",
+      };
+    }
+
+    if (!cleanPhone.startsWith("09")) {
+      return {
+        isValid: false,
+        message: "شماره موبایل باید با 09 شروع شود",
+      };
+    }
+
+    if (!/^\d+$/.test(cleanPhone)) {
+      return {
+        isValid: false,
+        message: "شماره موبایل باید فقط شامل اعداد باشد",
+      };
+    }
+
+    return { isValid: true, message: "" };
+  };
+
+  const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    const normalizedValue = normalizePhoneNumber(value);
+
+    setFormData((prev) => ({
+      ...prev,
+      phone: normalizedValue,
+    }));
+
+    // Validation
+    if (value.trim() !== "") {
+      const validation = validatePhoneNumber(normalizedValue);
+      setPhoneError(validation.message);
+    } else {
+      setPhoneError("");
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // اعتبارسنجی نهایی شماره موبایل
+    const phoneValidation = validatePhoneNumber(formData.phone);
+    if (!phoneValidation.isValid) {
+      setPhoneError(phoneValidation.message);
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    // شبیه‌سازی ارسال فرم
+    setTimeout(() => {
+      console.log("Form submitted:", formData);
+      setIsSubmitting(false);
+      setIsConsultationModalOpen(false);
+      setFormData({ firstName: "", lastName: "", phone: "" });
+      setPhoneError("");
+      alert("درخواست مشاوره شما با موفقیت ثبت شد!");
+    }, 2000);
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    if (name !== "phone") {
+      setFormData((prev) => ({
+        ...prev,
+        [name]: value,
+      }));
+    }
+  };
+
+  // Close modal
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        modalRef.current &&
+        !modalRef.current.contains(event.target as Node)
+      ) {
+        setIsConsultationModalOpen(false);
+        setPhoneError("");
+      }
+    };
+
+    if (isConsultationModalOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+      document.body.style.overflow = "hidden"; // جلوگیری از اسکرول پس‌زمینه
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.body.style.overflow = "unset";
+    };
+  }, [isConsultationModalOpen]);
+
+  const formatPhoneDisplay = (phone: string): string => {
+    const cleanPhone = phone.replace(/[\s\-\(\)]/g, "");
+    if (cleanPhone.length <= 4) return cleanPhone;
+    if (cleanPhone.length <= 7)
+      return `${cleanPhone.slice(0, 4)} ${cleanPhone.slice(4)}`;
+    return `${cleanPhone.slice(0, 4)} ${cleanPhone.slice(
+      4,
+      7
+    )} ${cleanPhone.slice(7)}`;
+  };
+
   return (
     <>
       <Navbar />
@@ -185,7 +346,7 @@ export default function AboutPage() {
                 </p>
                 <Link
                   href="tel:02191035304"
-                  className="text-accent font-semibold"
+                  className="bg-accent py-2 px-4 rounded-lg text-white"
                 >
                   ۰۲۱-۹۱۰۳۵۳۰۴
                 </Link>
@@ -204,7 +365,7 @@ export default function AboutPage() {
                 </p>
                 <Link
                   href="mailto:info@hootibot.ir"
-                  className="text-accent font-semibold"
+                  className="bg-accent py-2 px-4 rounded-lg text-white"
                 >
                   info@hootibot.ir
                 </Link>
@@ -223,7 +384,7 @@ export default function AboutPage() {
                 </p>
                 <Link
                   href="https://t.me/hootibot_ir"
-                  className="text-accent font-semibold"
+                  className="bg-accent py-2 px-4 rounded-lg text-white"
                 >
                   hootibot_ir@
                 </Link>
@@ -250,18 +411,145 @@ export default function AboutPage() {
                 >
                   مشاهده اشتراک ها
                 </Link>
-                <Link
-                  href="/contact"
+                <button
+                  onClick={() => setIsConsultationModalOpen(true)}
                   className="border border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/10 transition-colors"
                 >
                   درخواست مشاوره
-                </Link>
+                </button>
               </div>
             </div>
           </div>
         </div>
       </div>
       <Footer />
+
+      {/* Consultation Modal */}
+      {isConsultationModalOpen && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div
+            ref={modalRef}
+            className="bg-white rounded-2xl shadow-2xl max-w-md w-full mx-auto animate-in fade-in-zoom-in-95 duration-200"
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <h3 className="text-xl font-bold text-gray-900">
+                درخواست مشاوره
+              </h3>
+              <button
+                onClick={() => {
+                  setIsConsultationModalOpen(false);
+                  setPhoneError("");
+                }}
+                className="text-gray-400 hover:text-gray-600 transition-colors"
+              >
+                <HiOutlineX className="size-6" />
+              </button>
+            </div>
+
+            {/* Form */}
+            <form
+              onSubmit={handleSubmit}
+              className="p-6 space-y-4"
+            >
+              <div>
+                <label
+                  htmlFor="firstName"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  نام
+                </label>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  required
+                  value={formData.firstName}
+                  onChange={handleChange}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200"
+                  placeholder="نام خود را وارد کنید"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="lastName"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  نام خانوادگی
+                </label>
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  required
+                  value={formData.lastName}
+                  onChange={handleChange}
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200"
+                  placeholder="نام خانوادگی خود را وارد کنید"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="phone"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  شماره تماس
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  required
+                  value={formatPhoneDisplay(formData.phone)}
+                  onChange={handlePhoneChange}
+                  className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200 ${
+                    phoneError ? "border-red-500" : "border-gray-300"
+                  }`}
+                  placeholder="۰۹۱۲ XXX XXXX"
+                  dir="ltr"
+                  maxLength={13}
+                />
+                {phoneError && (
+                  <p className="text-red-500 text-sm mt-1 flex items-center gap-1">
+                    <HiOutlineX className="size-3" />
+                    {phoneError}
+                  </p>
+                )}
+                {!phoneError && formData.phone && (
+                  <p className="text-green-600 text-sm mt-1 flex items-center gap-1">
+                    <HiCheck className="size-3" />
+                    شماره موبایل معتبر است
+                  </p>
+                )}
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting || !!phoneError}
+                className="w-full bg-accent text-white py-3 px-4 rounded-lg font-semibold hover:bg-accent/80 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              >
+                {isSubmitting ? (
+                  <>
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    در حال ثبت...
+                  </>
+                ) : (
+                  "ثبت درخواست مشاوره"
+                )}
+              </button>
+            </form>
+
+            {/* Footer */}
+            <div className="p-4 border-t border-gray-200 bg-gray-50 rounded-b-2xl">
+              <p className="text-xs text-gray-600 text-center">
+                کارشناسان ما در کمتر از ۲۴ ساعت با شما تماس خواهند گرفت
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }
