@@ -42,10 +42,7 @@ export default function MobileNav({
       <nav
         className={`${className} fixed top-0 left-0 right-0 z-40 bg-white shadow-sm border-b border-purple-100`}
       >
-        <div className="flex justify-between items-center px-4 py-3">
-          {/* Logo */}
-          <Logo size="sm" />
-
+        <div className="flex gap-4 items-center px-4 py-3">
           {/* Menu Button */}
           <button
             onClick={() => setIsOpen(true)}
@@ -54,6 +51,9 @@ export default function MobileNav({
           >
             <HiBars3 className="size-6 text-purple-600" />
           </button>
+
+          {/* Logo */}
+          <Logo size="sm" />
         </div>
       </nav>
 
