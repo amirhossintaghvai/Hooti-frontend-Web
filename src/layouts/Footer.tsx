@@ -29,7 +29,7 @@ export default function Footer() {
                   href="tel:02191035304"
                   className="text-gray-700 hover:text-accent"
                 >
-                  ۰۲۱۹۱۰۳۵۳۰۴
+                  ۰۲۱-۹۱۰۳۵۳۰۴
                 </Link>
               </div>
 
