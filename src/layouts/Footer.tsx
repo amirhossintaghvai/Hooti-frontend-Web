@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SiAparat, SiInstagram, SiTelegram, SiWhatsapp } from "react-icons/si";
 
@@ -146,14 +147,7 @@ export default function Footer() {
             <h3 className="text-lg font-bold text-gray-900 mb-4">
               نماد اعتماد
             </h3>
-            <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 inline-block">
-              <div className="w-20 h-20 bg-white border border-gray-300 rounded flex items-center justify-center text-gray-700 font-bold text-sm">
-                اینماد
-              </div>
-              <p className="text-gray-600 text-xs mt-2 text-center">
-                نماد اعتماد الکترونیکی
-              </p>
-            </div>
+            <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=662931&Code=OlOuhuHT7L9jBt21cniBUPjA5u8b5I6o'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=662931&Code=OlOuhuHT7L9jBt21cniBUPjA5u8b5I6o' alt='' style='cursor:pointer' code='OlOuhuHT7L9jBt21cniBUPjA5u8b5I6o'></a>
           </div>
         </div>
 
