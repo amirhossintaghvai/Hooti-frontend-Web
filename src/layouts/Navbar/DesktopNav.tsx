@@ -34,20 +34,20 @@ export default function DesktopNav({
             صفحه اصلی
           </Link>
           <Link
-            href="/about"
-            className={`hover:text-accent transition-colors ${
-              pathname === "/about" ? "text-accent" : "text-gray-700"
-            }`}
-          >
-            درباره ما
-          </Link>
-          <Link
             href="/pricing"
             className={`hover:text-accent transition-colors ${
               pathname === "/pricing" ? "text-accent" : "text-gray-700"
             }`}
           >
             خرید اشتراک
+          </Link>
+          <Link
+            href="/about"
+            className={`hover:text-accent transition-colors ${
+              pathname === "/about" ? "text-accent" : "text-gray-700"
+            }`}
+          >
+            درباره ما
           </Link>
           <Link
             href="/blog"
