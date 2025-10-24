@@ -94,9 +94,9 @@ export default function MobileNav({
                 <Link
                   href={link.href}
                   onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-3 p-3 rounded-lg text-purple-700 hover:bg-purple-50 hover:text-purple-800 transition-colors duration-200"
+                  className="flex items-center gap-3 p-3 rounded-lg text-gray-800 hover:text-accent hover:bg-purple-50 transition-colors duration-200 group"
                 >
-                  <div className="w-2 h-2 bg-purple-400 rounded-full"></div>
+                  <div className="size-2 bg-accent rounded-full"></div>
                   <span className="font-medium">{link.label}</span>
                 </Link>
               </li>
