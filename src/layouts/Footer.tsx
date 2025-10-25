@@ -131,7 +131,7 @@ export default function Footer() {
             <h3 className="text-lg font-bold text-gray-900 mb-4">
               نماد اعتماد
             </h3>
-            <a
+            {/* <a
               referrerPolicy="origin"
               target="_blank"
               href="https://trustseal.enamad.ir/?id=662931&Code=OlOuhuHT7L9jBt21cniBUPjA5u8b5I6o"
@@ -143,13 +143,13 @@ export default function Footer() {
                 style={{ cursor: "pointer" }}
                 code="OlOuhuHT7L9jBt21cniBUPjA5u8b5I6o"
               />
-            </a>
+            </a> */}
           </div>
         </div>
 
         <div className="border-t border-gray-200 mt-8 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="text-center md:text-right mb-4 md:mb-0">
+          <div className="flex flex-col-reverse md:flex-row justify-between items-center gap-4">
+            <div className="text-center md:text-right">
               <p className="text-gray-600 text-sm">
                 © ۱۴۰۴. تمامی حقوق برای هوتی بات محفوظ است.
               </p>
