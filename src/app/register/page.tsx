@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -9,6 +9,7 @@ import {
   HiOutlineLockClosed,
   HiOutlinePhone,
   HiOutlineRefresh,
+  HiOutlineUser,
 } from "react-icons/hi";
 import { FcGoogle } from "react-icons/fc";
 
@@ -24,15 +25,29 @@ export default function RegisterPage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const [formData, setFormData] = useState({
+    name: "",
     phone: "",
     password: "",
     repeatPassword: "",
   });
 
+  const generateCaptcha = useCallback(function () {
+    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    let captcha = "";
+    for (let i = 0; i < 6; i++) {
+      captcha += chars[Math.floor(Math.random() * chars.length)];
+    }
+    setCaptchaCode(captcha);
+    setUserCaptchaInput("");
+    setCaptchaError("");
+
+    drawCaptchaOnCanvas(captcha);
+  }, []);
+
   // Generate captcha on component mount
   useEffect(() => {
     generateCaptcha();
-  }, []);
+  }, [generateCaptcha]);
 
   // Convert Persian/Arabic numbers to English
   const normalizePhoneNumber = (phone: string): string => {
@@ -136,6 +151,13 @@ export default function RegisterPage() {
     }
   };
 
+  const handleNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setFormData((prev) => {
+      return { ...prev, name: value };
+    });
+  };
+
   const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -151,19 +173,6 @@ export default function RegisterPage() {
       );
       setPasswordError(passwordValidation.message);
     }
-  };
-
-  const generateCaptcha = () => {
-    const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    let captcha = "";
-    for (let i = 0; i < 6; i++) {
-      captcha += chars[Math.floor(Math.random() * chars.length)];
-    }
-    setCaptchaCode(captcha);
-    setUserCaptchaInput("");
-    setCaptchaError("");
-
-    drawCaptchaOnCanvas(captcha);
   };
 
   const drawCaptchaOnCanvas = (text: string) => {
@@ -336,6 +345,37 @@ export default function RegisterPage() {
             onSubmit={handleSubmit}
             className="space-y-4"
           >
+            {/* Full name field */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.3 }}
+            >
+              <label
+                htmlFor="name"
+                className="block text-sm font-medium text-gray-700 mb-2"
+              >
+                نام و نام خانوادگی
+              </label>
+              <div className="relative">
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  value={formData.name}
+                  onChange={handleNameChange}
+                  className={
+                    "w-full px-4 pr-12 py-3 border rounded-lg border-gray-300"
+                  }
+                  placeholder="نام خود را وارد کنید"
+                />
+                <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                  <HiOutlineUser className="size-5 text-gray-400" />
+                </div>
+              </div>
+            </motion.div>
+
             {/* Phone number field */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
