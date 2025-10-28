@@ -14,9 +14,9 @@ export default function Logo({ size }: LogoPropsType) {
       }`}
     >
       <Image
-        src="/hotibot.svg"
-        width={800}
-        height={800}
+        src="/hootibot.png"
+        width={100}
+        height={100}
         alt="هوتی بات"
         className="size-10"
       />

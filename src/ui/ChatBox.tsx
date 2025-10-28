@@ -11,6 +11,7 @@ import {
 import { IoMdClose } from "react-icons/io";
 import { RiAttachmentLine } from "react-icons/ri";
 import { MdFullscreenExit, MdOutlineKeyboardVoice } from "react-icons/md";
+import Image from "next/image";
 
 interface ButtonFloatProps {
   icon?: React.ReactNode;
@@ -338,7 +339,13 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                       whileHover={{ scale: 1.1 }}
                       className="rounded-full bg-purple-100 p-2 text-purple-700 shadow-sm dark:bg-gray-600 dark:text-amber-50"
                     >
-                      <SiRobotframework size={18} />
+                      <Image
+                        width={100}
+                        height={100}
+                        alt="لوگو"
+                        className="size-[18px]"
+                        src="/hootibot.png"
+                      />
                     </motion.div>
                   )}
 
@@ -450,7 +457,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
             setOpenChat(true);
           }
         }}
-        className="size-14 outline-none cursor-pointer bg-purple-700 text-white rounded-full shadow-lg flex items-center justify-center transition-colors"
+        className="size-14 outline-none cursor-pointer bg-purple-300 text-accent rounded-full shadow-lg flex items-center justify-center transition-colors"
       >
         {openChat ? (
           <motion.div
@@ -467,7 +474,13 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
             whileHover={{ rotate: 15 }}
             transition={{ type: "spring", stiffness: 300 }}
           >
-            <SiRobotframework size={25} />
+            <Image
+              width={100}
+              height={100}
+              alt="لوگو"
+              className="size-6"
+              src="/hootibot.png"
+            />
           </motion.div>
         )}
       </motion.button>
