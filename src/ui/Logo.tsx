@@ -20,7 +20,9 @@ export default function Logo({ size }: LogoPropsType) {
         alt="هوتی بات"
         className="size-10"
       />
-      <h1>هوتی بات</h1>
+      <h1>
+        هوتی <span className="text-[#5B574F]">بات</span>
+      </h1>
     </Link>
   );
 }
