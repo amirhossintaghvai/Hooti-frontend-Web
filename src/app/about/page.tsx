@@ -221,13 +221,18 @@ export default function AboutPage() {
                   داستان ما
                 </h2>
                 <p className="text-gray-700 leading-relaxed">
-                  هوتی بات در سال ۱۴۰۴ با یک ماموریت ساده تأسیس شد:
+                  ایده‌ی هوتی‌بات از یک دغدغه‌ی ساده شروع شد:
                   <strong>
-                    {" "}
-                    تبدیل کردن ارتباط با مشتری به یک تجربه لذت‌بخش و کارآمد
+                    چطور می‌توانیم به کسب‌وکارهای ایرانی کمک کنیم تا ارتباطی
+                    سریع‌تر، هوشمندتر و مؤثرتر با مشتریانشان داشته باشند؟
                   </strong>
-                  . ما متوجه شدیم که بسیاری از کسب و کارهای آنلاین ایرانی با
-                  چالش پاسخگویی به موقع به مشتریان روبرو هستند.
+                  <br />
+                  تیم هوتی‌بات با همین هدف شکل گرفت. از روزهای اول با شور و
+                  انرژی فراوان کار روی اولین نسخه آغاز شد، و از آن زمان تا
+                  امروز، هوتی‌بات هر روز در حال{" "}
+                  <strong>رشد، توسعه و بهبود</strong> است. ما باور داریم آینده‌ی
+                  ارتباط با مشتری، در دستان هوش مصنوعی است و هوتی‌بات آمده تا
+                  این آینده را برای کسب‌وکارهای ایرانی رقم بزند.
                 </p>
               </div>
 
@@ -271,6 +276,18 @@ export default function AboutPage() {
                       <HiCheck className="size-3 text-accent" />
                     </div>
                     <span>راه‌اندازی سریع و آسان</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div className="w-6 h-6 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                      <HiCheck className="size-3 text-accent" />
+                    </div>
+                    <span>اتصال آسان به پلتفرم ها</span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <div className="w-6 h-6 bg-indigo-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                      <HiCheck className="size-3 text-accent" />
+                    </div>
+                    <span>امنیت بالا در نگه داری از داده ها</span>
                   </li>
                 </ul>
               </div>
@@ -344,6 +361,7 @@ export default function AboutPage() {
                   پاسخگویی همه روزه از ساعت ۹ صبح تا ۶ عصر
                 </p>
                 <Link
+                  target="_blank"
                   href="tel:02191035304"
                   className="bg-accent py-2 px-4 rounded-lg text-white"
                 >
@@ -363,6 +381,7 @@ export default function AboutPage() {
                   پاسخگویی در کمتر از ۲۴ ساعت
                 </p>
                 <Link
+                  target="_blank"
                   href="mailto:info@hootibot.ir"
                   className="bg-accent py-2 px-4 rounded-lg text-white"
                 >
@@ -382,10 +401,11 @@ export default function AboutPage() {
                   چت آنلاین در تلگرام
                 </p>
                 <Link
-                  href="https://t.me/hootibot_ir"
+                  target="_blank"
+                  href="https://t.me/Hootichat_bot"
                   className="bg-accent py-2 px-4 rounded-lg text-white"
                 >
-                  hootibot_ir@
+                  Hootichat_bot@
                 </Link>
               </div>
             </div>
