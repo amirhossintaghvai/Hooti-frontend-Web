@@ -60,6 +60,12 @@ export default function NotFound() {
           <p className="text-gray-500 text-sm mb-4">صفحات پرکاربرد:</p>
           <div className="flex flex-wrap justify-center gap-6">
             <Link
+              href="/"
+              className="text-accent hover:text-indigo-800 text-sm transition-colors"
+            >
+              خانه
+            </Link>
+            <Link
               href="/about"
               className="text-accent hover:text-indigo-800 text-sm transition-colors"
             >
@@ -75,7 +81,7 @@ export default function NotFound() {
               href="/pricing"
               className="text-accent hover:text-indigo-800 text-sm transition-colors"
             >
-              تعرفه‌ها
+              خرید اشتراک
             </Link>
           </div>
         </div>
