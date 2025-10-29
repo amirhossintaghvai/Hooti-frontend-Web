@@ -213,16 +213,6 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
 
     return (
       <div className="flex items-center gap-3">
-        <motion.button
-          whileTap={{ scale: 0.9 }}
-          onClick={togglePlay}
-          className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${
-            isPlaying ? "bg-indigo-100" : "bg-indigo-100"
-          } text-purple-700 shadow-md`}
-        >
-          {isPlaying ? <FaPause size={12} /> : <FaPlay size={12} />}
-        </motion.button>
-
         <div className="flex flex-col w-40">
           <div
             dir="ltr"
@@ -240,6 +230,15 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
             <span>{formatTime(duration)}</span>
           </div>
         </div>
+        <motion.button
+          whileTap={{ scale: 0.9 }}
+          onClick={togglePlay}
+          className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${
+            isPlaying ? "bg-indigo-100" : "bg-indigo-100"
+          } text-purple-700 shadow-md`}
+        >
+          {isPlaying ? <FaPause size={12} /> : <FaPlay size={12} />}
+        </motion.button>
 
         <audio
           ref={audioRef}
@@ -318,7 +317,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
 
             {/* Messages */}
             <div
-              dir="rtl"
+              dir="ltr"
               className="flex flex-col items-start overflow-y-auto h-70 px-3 py-2 scrollbar-thin scrollbar-thumb-purple-300"
             >
               {messages.map((msg, index) => (
