@@ -340,11 +340,11 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                       className="rounded-full bg-purple-100 p-2 text-purple-700 shadow-sm dark:bg-gray-600 dark:text-amber-50"
                     >
                       <Image
-                        width={100}
-                        height={100}
-                        alt="لوگو"
-                        className="size-[18px]"
-                        src="/hootibot.png"
+                        src="/chatbox.png"
+                        width={400}
+                        height={400}
+                        alt="چت باکس"
+                        className="size-5"
                       />
                     </motion.div>
                   )}
@@ -457,7 +457,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
             setOpenChat(true);
           }
         }}
-        className="size-14 outline-none cursor-pointer bg-purple-300 text-accent rounded-full shadow-lg flex items-center justify-center transition-colors"
+        className="size-14 outline-none cursor-pointer bg-purple-300 hover:bg-purple-300 shadow-2xl border border-accent/20 text-accent rounded-full  flex items-center justify-center transition-colors"
       >
         {openChat ? (
           <motion.div
@@ -473,13 +473,14 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
           <motion.div
             whileHover={{ rotate: 15 }}
             transition={{ type: "spring", stiffness: 300 }}
+            className="size-full flex justify-center items-center"
           >
             <Image
-              width={100}
-              height={100}
-              alt="لوگو"
-              className="size-6"
-              src="/hootibot.png"
+              src="/chatbox.png"
+              width={400}
+              height={400}
+              alt="چت باکس"
+              className="size-8"
             />
           </motion.div>
         )}
