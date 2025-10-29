@@ -80,12 +80,6 @@ export default function Footer() {
               >
                 درباره ما
               </Link>
-              <Link
-                href="/blog"
-                className="block text-gray-600 hover:text-accent transition-colors"
-              >
-                وبلاگ
-              </Link>
             </div>
           </div>
 

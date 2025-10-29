@@ -72,12 +72,6 @@ export default function NotFound() {
               درباره ما
             </Link>
             <Link
-              href="/blog"
-              className="text-accent hover:text-indigo-800 text-sm transition-colors"
-            >
-              وبلاگ
-            </Link>
-            <Link
               href="/pricing"
               className="text-accent hover:text-indigo-800 text-sm transition-colors"
             >
