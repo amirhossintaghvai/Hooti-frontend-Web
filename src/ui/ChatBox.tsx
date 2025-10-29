@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SiRobotframework } from "react-icons/si";
 import {
   FaExpandAlt,
   FaRegWindowMinimize,
