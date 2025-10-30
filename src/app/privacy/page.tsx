@@ -92,7 +92,7 @@ export default function PrivacyPolicy() {
             animate={{ opacity: 1, y: 0 }}
             className="text-center mb-12"
           >
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">
+            <h1 className="text-4xl font-bold text-gray-900 mb-4 mt-12">
               سیاست حفظ حریم خصوصی هوتی‌بات
             </h1>
 
