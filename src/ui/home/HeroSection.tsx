@@ -5,9 +5,11 @@ export default function HeroSection() {
     <section className="mt-8 text-center">
       <div>
         <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-          ربات هوشمند پاسخگویی به مشتریان
+          ربات <span className="hidden sm:inline">هوشمند</span> پاسخگویی به
+          مشتریان
           <span className="block text-accent mt-2">
-            تجربه‌ای جدید در فروش آنلاین
+            تجربه‌ای جدید در فروش{" "}
+            <span className="hidden sm:inline">آنلاین</span>
           </span>
         </h1>
 
