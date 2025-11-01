@@ -214,15 +214,12 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
     return (
       <div className="flex items-center gap-3">
         <div className="flex flex-col w-40">
-          <div
-            dir="ltr"
-            className="w-full h-1.5 bg-purple-200 rounded-full relative overflow-hidden"
-          >
+          <div className="w-full h-1.5 bg-purple-200 rounded-full relative overflow-hidden">
             <motion.div
-              className="h-full bg-purple-400 rounded-full transition-all duration-300"
-              style={{ width: `${progress}%` }}
+              className="h-full bg-purple-400 rounded-full transition-all ease-linear absolute left-0"
+              style={{ width: `${progress === 100 ? 0 : progress}%` }}
               initial={{ width: 0 }}
-              animate={{ width: `${progress}%` }}
+              animate={{ width: `${progress === 100 ? 0 : progress}%` }}
             ></motion.div>
           </div>
           <div className="flex justify-between text-[10px] text-purple-100 mt-1">
@@ -233,9 +230,9 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
         <motion.button
           whileTap={{ scale: 0.9 }}
           onClick={togglePlay}
-          className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 ${
+          className={`cursor-pointer size-9 rounded-full flex items-center justify-center transition-all duration-200 ${
             isPlaying ? "bg-indigo-100" : "bg-indigo-100"
-          } text-purple-700 shadow-md`}
+          } text-accent shadow-md`}
         >
           {isPlaying ? <FaPause size={12} /> : <FaPlay size={12} />}
         </motion.button>
@@ -250,7 +247,10 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
   };
 
   return (
-    <div className="fixed right-5 bottom-10 z-60 flex flex-col">
+    <div
+      dir="rtl"
+      className="fixed right-5 bottom-10 z-60 flex flex-col"
+    >
       {/* Chatbox header */}
       <AnimatePresence>
         {openChat && !isClosing && (
@@ -267,7 +267,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
             }`}
           >
             <div
-              className={`flex items-center justify-between bg-purple-700 py-2 px-1 ${
+              className={`flex items-center justify-between bg-accent py-2 px-1 ${
                 isFullScreen ? "" : "rounded-t-2xl"
               }`}
             >
@@ -283,12 +283,12 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                   {isFullScreen ? (
                     <MdFullscreenExit
                       size={15}
-                      className="text-purple-700"
+                      className="text-accent"
                     />
                   ) : (
                     <FaExpandAlt
                       size={15}
-                      className="text-purple-700"
+                      className="text-accent"
                     />
                   )}
                 </motion.button>
@@ -299,7 +299,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                 >
                   <FaRegWindowMinimize
                     size={15}
-                    className="-translate-y-[5px] text-purple-700"
+                    className="-translate-y-[5px] text-accent"
                   />
                 </motion.button>
                 <motion.button
@@ -309,7 +309,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                 >
                   <IoMdClose
                     size={22}
-                    className="text-purple-700"
+                    className="text-accent"
                   />
                 </motion.button>
               </div>
@@ -318,7 +318,10 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
             {/* Messages */}
             <div
               dir="ltr"
-              className="flex flex-col items-start overflow-y-auto h-70 px-3 py-2 scrollbar-thin scrollbar-thumb-purple-300"
+              className="flex flex-col overflow-y-auto h-[90%] px-3 py-2"
+              style={{
+                scrollbarWidth: "thin",
+              }}
             >
               {messages.map((msg, index) => (
                 <motion.div
@@ -335,7 +338,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                   {msg.sender === "bot" && (
                     <motion.div
                       whileHover={{ scale: 1.1 }}
-                      className="rounded-full bg-purple-100 p-2 text-purple-700 shadow-sm dark:bg-gray-600 dark:text-amber-50"
+                      className="rounded-full bg-purple-100 p-2 text-accent shadow-sm dark:bg-gray-600 dark:text-amber-50"
                     >
                       <Image
                         src="/chatbox.png"
@@ -352,7 +355,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                     dir="rtl"
                     className={`rounded-2xl px-4 py-2 shadow-[0_2px_10px_rgba(0,0,0,0.05)] ${
                       msg.sender === "user"
-                        ? "bg-purple-700 text-white shadow-md"
+                        ? "bg-accent text-white shadow-md"
                         : "bg-white border border-purple-100 text-gray-800 dark:bg-gray-500 dark:text-amber-50"
                     }`}
                   >
@@ -433,7 +436,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
                 <motion.button
                   whileTap={{ scale: 0.9 }}
                   onClick={handleSend}
-                  className="bg-purple-700 hover:bg-purple-700/80 text-amber-50 px-2 py-1 rounded-md text-sm cursor-pointer"
+                  className="bg-accent hover:bg-accent/80 text-amber-50 px-2 py-1 rounded-md text-sm cursor-pointer"
                 >
                   ارسال
                 </motion.button>
