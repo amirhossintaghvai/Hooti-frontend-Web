@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -12,6 +12,7 @@ import {
   HiOutlineUser,
 } from "react-icons/hi";
 import { FcGoogle } from "react-icons/fc";
+import { GoOrganization } from "react-icons/go";
 
 export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -28,6 +29,9 @@ export default function RegisterPage() {
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
+    companyName: "",
+    companyRegisterNumber: "",
+    userRole: "",
     password: "",
     repeatPassword: "",
   });
@@ -156,6 +160,29 @@ export default function RegisterPage() {
     const value = e.target.value;
     setFormData((prev) => {
       return { ...prev, name: value };
+    });
+  };
+
+  const handleCompanyNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setFormData((prev) => {
+      return { ...prev, companyName: value };
+    });
+  };
+
+  const handleCompanyRegisterNumberChange = (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const value = e.target.value;
+    setFormData((prev) => {
+      return { ...prev, companyRegisterNumber: value };
+    });
+  };
+
+  const handleUserRoleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setFormData((prev) => {
+      return { ...prev, userRole: value };
     });
   };
 
@@ -463,6 +490,105 @@ export default function RegisterPage() {
                 </p>
               )}
             </motion.div>
+
+            {accountType === "حقوقی" ? (
+              <>
+                {/* Company name field */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 }}
+                >
+                  <label
+                    htmlFor="companyName"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    نام شرکت
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="companyName"
+                      name="companyName"
+                      type="text"
+                      required
+                      value={formData.companyName}
+                      onChange={handleCompanyNameChange}
+                      className={
+                        "w-full px-4 pr-12 py-3 border rounded-lg border-gray-300"
+                      }
+                      placeholder="نام شرکت خود را وارد کنید"
+                    />
+                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                      <GoOrganization className="size-5 text-gray-400" />
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Company registration number field */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 }}
+                >
+                  <label
+                    htmlFor="companyRegisterNumber"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    شماره ثبت شرکت
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="companyRegisterNumber"
+                      name="companyRegisterNumber"
+                      type="text"
+                      required
+                      value={formData.companyRegisterNumber}
+                      onChange={handleCompanyRegisterNumberChange}
+                      className={
+                        "w-full px-4 pr-12 py-3 border rounded-lg border-gray-300"
+                      }
+                      placeholder="شماره ثبت  شرکت خود را وارد کنید"
+                    />
+                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                      <GoOrganization className="size-5 text-gray-400" />
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* User role field */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 }}
+                >
+                  <label
+                    htmlFor="userRole"
+                    className="block text-sm font-medium text-gray-700 mb-2"
+                  >
+                    سِمت فرد ثبت نام کننده
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="userRole"
+                      name="userRole"
+                      type="text"
+                      required
+                      value={formData.userRole}
+                      onChange={handleUserRoleChange}
+                      className={
+                        "w-full px-4 pr-12 py-3 border rounded-lg border-gray-300"
+                      }
+                      placeholder="سِمت خود را وارد کنید"
+                    />
+                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                      <GoOrganization className="size-5 text-gray-400" />
+                    </div>
+                  </div>
+                </motion.div>
+              </>
+            ) : (
+              ""
+            )}
 
             {/* Password field */}
             <motion.div
