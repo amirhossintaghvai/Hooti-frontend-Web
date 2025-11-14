@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "هوتی بات | Hotibot ",
-  description: "Hotibot",
+  title: "هوتی بات | Hootibot ",
+  description: "Hootibot",
 };
 
 export default function RootLayout({
