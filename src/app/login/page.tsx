@@ -565,8 +565,9 @@ export default function LoginPage() {
                       type="text"
                       value={userCaptchaInput}
                       onChange={(e) => setUserCaptchaInput(e.target.value)}
-                      className="w-full text-left placeholder:text-right px-4 py-3 border border-gray-300 rounded-lg"
+                      className="w-full placeholder:text-right px-4 py-3 border border-gray-300 rounded-lg"
                       placeholder="کد نمایش داده شده را وارد کنید"
+                      dir="ltr"
                     />
                     {captchaError && (
                       <p className="text-red-500 text-sm mt-1">
