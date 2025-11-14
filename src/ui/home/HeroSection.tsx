@@ -4,7 +4,7 @@ export default function HeroSection() {
   return (
     <section className="mt-8 text-center">
       <div>
-        <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+        <h1 className="text-2xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
           ربات <span className="hidden sm:inline">هوشمند</span> پاسخگویی به
           مشتریان
           <span className="block text-accent mt-2">
