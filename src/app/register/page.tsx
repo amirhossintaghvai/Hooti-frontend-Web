@@ -581,7 +581,7 @@ export default function RegisterPage() {
                       placeholder="سِمت خود را وارد کنید"
                     />
                     <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                      <GoOrganization className="size-5 text-gray-400" />
+                      <HiOutlineUser className="size-5 text-gray-400" />
                     </div>
                   </div>
                 </motion.div>
