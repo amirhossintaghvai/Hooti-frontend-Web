@@ -513,7 +513,7 @@ export default function LoginPage() {
                       required
                       value={formData.password}
                       onChange={handlePasswordChange}
-                      className="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg"
+                      className="w-full text-left placeholder:text-right py-3 px-10 border border-gray-300 rounded-lg"
                       placeholder="رمز عبور خود را وارد کنید"
                     />
 
@@ -565,9 +565,8 @@ export default function LoginPage() {
                       type="text"
                       value={userCaptchaInput}
                       onChange={(e) => setUserCaptchaInput(e.target.value)}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-lg"
+                      className="w-full text-left placeholder:text-right px-4 py-3 border border-gray-300 rounded-lg"
                       placeholder="کد نمایش داده شده را وارد کنید"
-                      dir="ltr"
                     />
                     {captchaError && (
                       <p className="text-red-500 text-sm mt-1">
