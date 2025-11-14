@@ -23,6 +23,7 @@ export default function RegisterPage() {
   const [phoneError, setPhoneError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [accountType, setAccountType] = useState<"حقیقی" | "حقوقی">("حقیقی");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -323,6 +324,28 @@ export default function RegisterPage() {
         transition={{ duration: 0.6 }}
         className="w-full max-w-md mx-4"
       >
+        <div className="w-full flex gap-2 mb-4">
+          <button
+            onClick={() => setAccountType("حقیقی")}
+            className={`${
+              accountType === "حقیقی"
+                ? "bg-accent hover:bg-accent/80 text-white"
+                : "bg-white hover:bg-accent hover:text-white"
+            } transition-all py-2 w-full rounded-md cursor-pointer`}
+          >
+            کاربران حقیقی
+          </button>
+          <button
+            onClick={() => setAccountType("حقوقی")}
+            className={`${
+              accountType === "حقوقی"
+                ? "bg-accent hover:bg-accent/80 text-white"
+                : "bg-white hover:bg-accent hover:text-white"
+            } not-last-of-type:transition-all shadow-2xl py-2 w-full  rounded-md cursor-pointer`}
+          >
+            کاربران حقوقی
+          </button>
+        </div>
         {/* Register card */}
         <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 p-8">
           {/* Header */}
@@ -400,8 +423,8 @@ export default function RegisterPage() {
                     phoneError ? "border-red-500" : "border-gray-300"
                   }`}
                   placeholder="۰۹۱۲-XXX-XXXX"
-                  dir="ltr"
                   maxLength={13}
+                  dir="ltr"
                 />
                 <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
                   <HiOutlinePhone className="size-5 text-gray-400" />
@@ -465,8 +488,9 @@ export default function RegisterPage() {
                   required
                   value={formData.password}
                   onChange={handlePasswordChange}
-                  className="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg"
+                  className="w-full placeholder:text-right py-3 px-10 border border-gray-300 rounded-lg"
                   placeholder="رمز عبور خود را وارد کنید"
+                  dir="ltr"
                 />
 
                 <button
@@ -507,8 +531,9 @@ export default function RegisterPage() {
                   required
                   value={formData.repeatPassword}
                   onChange={handlePasswordChange}
-                  className="w-full pl-4 py-3 pr-12 border border-gray-300 rounded-lg"
+                  className="w-full placeholder:text-right py-3 px-10 border border-gray-300 rounded-lg"
                   placeholder="رمز عبور خود را تکرار کنید"
+                  dir="ltr"
                 />
 
                 <button
