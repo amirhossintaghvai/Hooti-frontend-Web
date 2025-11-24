@@ -349,30 +349,8 @@ export default function RegisterPage() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="w-full max-w-md mx-4"
+        className="w-full max-w-md md:max-w-2xl mx-4"
       >
-        <div className="w-full flex gap-2 mb-4">
-          <button
-            onClick={() => setAccountType("حقیقی")}
-            className={`${
-              accountType === "حقیقی"
-                ? "bg-accent hover:bg-accent/80 text-white"
-                : "bg-white hover:bg-accent hover:text-white"
-            } transition-all py-2 w-full rounded-md cursor-pointer`}
-          >
-            کاربران حقیقی
-          </button>
-          <button
-            onClick={() => setAccountType("حقوقی")}
-            className={`${
-              accountType === "حقوقی"
-                ? "bg-accent hover:bg-accent/80 text-white"
-                : "bg-white hover:bg-accent hover:text-white"
-            } not-last-of-type:transition-all shadow-2xl py-2 w-full  rounded-md cursor-pointer`}
-          >
-            کاربران حقوقی
-          </button>
-        </div>
         {/* Register card */}
         <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 p-8">
           {/* Header */}
@@ -390,297 +368,114 @@ export default function RegisterPage() {
             <p className="text-gray-600">لطفا حساب کاربری خود را بسازید</p>
           </div>
 
+          <div className="w-full max-w-md mx-auto flex gap-2 mb-4">
+            <button
+              onClick={() => setAccountType("حقیقی")}
+              className={`${
+                accountType === "حقیقی"
+                  ? "bg-accent hover:bg-accent/80 text-white"
+                  : "border border-accent hover:bg-accent hover:text-white"
+              } transition-all py-2 w-full rounded-md cursor-pointer`}
+            >
+              کاربران حقیقی
+            </button>
+            <button
+              onClick={() => setAccountType("حقوقی")}
+              className={`${
+                accountType === "حقوقی"
+                  ? "bg-accent hover:bg-accent/80 text-white"
+                  : "border border-accent hover:bg-accent hover:text-white"
+              } not-last-of-type:transition-all shadow-2xl py-2 w-full  rounded-md cursor-pointer`}
+            >
+              کاربران حقوقی
+            </button>
+          </div>
+
           {/* Register form */}
           <form
             onSubmit={handleSubmit}
             className="space-y-4"
           >
-            {/* Full name field */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              <label
-                htmlFor="name"
-                className="block text-sm font-medium text-gray-700 mb-2"
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {/* Full name field */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 }}
               >
-                نام و نام خانوادگی
-              </label>
-              <div className="relative">
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  required
-                  value={formData.name}
-                  onChange={handleNameChange}
-                  className={
-                    "w-full px-4 pr-12 py-3 border rounded-lg border-gray-300"
-                  }
-                  placeholder="نام خود را وارد کنید"
-                />
-                <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                  <HiOutlineUser className="size-5 text-gray-400" />
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Phone number field */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3 }}
-            >
-              <label
-                htmlFor="phone"
-                className="block text-sm font-medium text-gray-700 mb-2"
-              >
-                شماره تلفن
-              </label>
-              <div className="relative">
-                <input
-                  id="phone"
-                  name="phone"
-                  type="text"
-                  required
-                  value={formatPhoneDisplay(formData.phone)}
-                  onChange={handlePhoneChange}
-                  className={`w-full px-4 pr-12 py-3 border rounded-lg ${
-                    phoneError ? "border-red-500" : "border-gray-300"
-                  }`}
-                  placeholder="۰۹۱۲-XXX-XXXX"
-                  maxLength={13}
-                  dir="ltr"
-                />
-                <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                  <HiOutlinePhone className="size-5 text-gray-400" />
-                </div>
-              </div>
-              {phoneError && (
-                <p className="text-red-500 text-sm mt-1 flex items-center">
-                  <svg
-                    className="w-4 h-4 ml-1"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  {phoneError}
-                </p>
-              )}
-              {!phoneError && formData.phone && (
-                <p className="text-green-600 text-sm mt-1 flex items-center">
-                  <svg
-                    className="w-4 h-4 ml-1"
-                    fill="currentColor"
-                    viewBox="0 0 20 20"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                  شماره موبایل معتبر است
-                </p>
-              )}
-            </motion.div>
-
-            {accountType === "حقوقی" ? (
-              <>
-                {/* Company name field */}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 }}
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-medium text-gray-700 mb-2"
                 >
-                  <label
-                    htmlFor="companyName"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    نام شرکت
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="companyName"
-                      name="companyName"
-                      type="text"
-                      required
-                      value={formData.companyName}
-                      onChange={handleCompanyNameChange}
-                      className={
-                        "w-full px-4 pr-12 py-3 border rounded-lg border-gray-300"
-                      }
-                      placeholder="نام شرکت خود را وارد کنید"
-                    />
-                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                      <GoOrganization className="size-5 text-gray-400" />
-                    </div>
+                  نام و نام خانوادگی
+                </label>
+                <div className="relative">
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={handleNameChange}
+                    className={
+                      "w-full px-4 pr-12 py-3 border rounded-lg border-gray-300"
+                    }
+                    placeholder="نام خود را وارد کنید"
+                  />
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                    <HiOutlineUser className="size-5 text-gray-400" />
                   </div>
-                </motion.div>
-
-                {/* Company registration number field */}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 }}
-                >
-                  <label
-                    htmlFor="companyRegisterNumber"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    شماره ثبت شرکت
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="companyRegisterNumber"
-                      name="companyRegisterNumber"
-                      type="text"
-                      required
-                      value={formData.companyRegisterNumber}
-                      onChange={handleCompanyRegisterNumberChange}
-                      className={
-                        "w-full px-4 pr-12 py-3 border rounded-lg border-gray-300"
-                      }
-                      placeholder="شماره ثبت  شرکت خود را وارد کنید"
-                    />
-                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                      <GoOrganization className="size-5 text-gray-400" />
-                    </div>
-                  </div>
-                </motion.div>
-
-                {/* User role field */}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 }}
-                >
-                  <label
-                    htmlFor="userRole"
-                    className="block text-sm font-medium text-gray-700 mb-2"
-                  >
-                    سِمت فرد ثبت نام کننده
-                  </label>
-                  <div className="relative">
-                    <input
-                      id="userRole"
-                      name="userRole"
-                      type="text"
-                      required
-                      value={formData.userRole}
-                      onChange={handleUserRoleChange}
-                      className={
-                        "w-full px-4 pr-12 py-3 border rounded-lg border-gray-300"
-                      }
-                      placeholder="سِمت خود را وارد کنید"
-                    />
-                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                      <HiOutlineUser className="size-5 text-gray-400" />
-                    </div>
-                  </div>
-                </motion.div>
-              </>
-            ) : (
-              ""
-            )}
-
-            {/* Password field */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.4 }}
-            >
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-gray-700 mb-2"
-              >
-                رمز عبور
-              </label>
-              <div className="relative">
-                <div className="absolute right-3 top-1/2 transform -translate-y-1/2 z-[1]">
-                  <HiOutlineLockClosed className="size-5 text-gray-400" />
                 </div>
+              </motion.div>
 
-                <input
-                  id="password"
-                  name="password"
-                  type={showPassword ? "text" : "password"}
-                  required
-                  value={formData.password}
-                  onChange={handlePasswordChange}
-                  className="w-full placeholder:text-right py-3 px-10 border border-gray-300 rounded-lg"
-                  placeholder="رمز عبور خود را وارد کنید"
-                  dir="ltr"
-                />
-
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="cursor-pointer absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
-                >
-                  {showPassword ? (
-                    <HiOutlineEye className="size-5" />
-                  ) : (
-                    <HiOutlineEyeOff className="size-5" />
-                  )}
-                </button>
-              </div>
-            </motion.div>
-
-            {/* Repeat password field */}
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.5 }}
-            >
-              <label
-                htmlFor="repeatPassword"
-                className="block text-sm font-medium text-gray-700 mb-2"
+              {/* Phone number field */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.3 }}
               >
-                تکرار رمز عبور
-              </label>
-              <div className="relative">
-                <div className="absolute right-3 top-1/2 transform -translate-y-1/2 z-[1]">
-                  <HiOutlineLockClosed className="size-5 text-gray-400" />
-                </div>
-
-                <input
-                  id="repeatPassword"
-                  name="repeatPassword"
-                  type={showRepeatPassword ? "text" : "password"}
-                  required
-                  value={formData.repeatPassword}
-                  onChange={handlePasswordChange}
-                  className="w-full placeholder:text-right py-3 px-10 border border-gray-300 rounded-lg"
-                  placeholder="رمز عبور خود را تکرار کنید"
-                  dir="ltr"
-                />
-
-                <button
-                  type="button"
-                  onClick={() => setShowRepeatPassword(!showRepeatPassword)}
-                  className="cursor-pointer absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                <label
+                  htmlFor="phone"
+                  className="block text-sm font-medium text-gray-700 mb-2"
                 >
-                  {showRepeatPassword ? (
-                    <HiOutlineEye className="size-5" />
-                  ) : (
-                    <HiOutlineEyeOff className="size-5" />
-                  )}
-                </button>
-              </div>
-              {passwordError && (
-                <p className="text-red-500 text-sm mt-1">{passwordError}</p>
-              )}
-              {!passwordError &&
-                formData.password &&
-                formData.repeatPassword &&
-                formData.password === formData.repeatPassword && (
+                  شماره تلفن
+                </label>
+                <div className="relative">
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="text"
+                    required
+                    value={formatPhoneDisplay(formData.phone)}
+                    onChange={handlePhoneChange}
+                    className={`w-full px-4 pr-12 py-3 border rounded-lg ${
+                      phoneError ? "border-red-500" : "border-gray-300"
+                    }`}
+                    placeholder="۰۹۱۲-XXX-XXXX"
+                    maxLength={13}
+                    dir="ltr"
+                  />
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                    <HiOutlinePhone className="size-5 text-gray-400" />
+                  </div>
+                </div>
+                {phoneError && (
+                  <p className="text-red-500 text-sm mt-1 flex items-center">
+                    <svg
+                      className="w-4 h-4 ml-1"
+                      fill="currentColor"
+                      viewBox="0 0 20 20"
+                    >
+                      <path
+                        fillRule="evenodd"
+                        d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z"
+                        clipRule="evenodd"
+                      />
+                    </svg>
+                    {phoneError}
+                  </p>
+                )}
+                {!phoneError && formData.phone && (
                   <p className="text-green-600 text-sm mt-1 flex items-center">
                     <svg
                       className="w-4 h-4 ml-1"
@@ -693,10 +488,218 @@ export default function RegisterPage() {
                         clipRule="evenodd"
                       />
                     </svg>
-                    رمز عبور مطابقت دارد
+                    شماره موبایل معتبر است
                   </p>
                 )}
-            </motion.div>
+              </motion.div>
+
+              {accountType === "حقوقی" ? (
+                <>
+                  {/* Company name field */}
+                  <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.3 }}
+                  >
+                    <label
+                      htmlFor="companyName"
+                      className="block text-sm font-medium text-gray-700 mb-2"
+                    >
+                      نام شرکت
+                    </label>
+                    <div className="relative">
+                      <input
+                        id="companyName"
+                        name="companyName"
+                        type="text"
+                        required
+                        value={formData.companyName}
+                        onChange={handleCompanyNameChange}
+                        className={
+                          "w-full px-4 pr-12 py-3 border rounded-lg border-gray-300"
+                        }
+                        placeholder="نام شرکت خود را وارد کنید"
+                      />
+                      <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                        <GoOrganization className="size-5 text-gray-400" />
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  {/* Company registration number field */}
+                  <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.3 }}
+                  >
+                    <label
+                      htmlFor="companyRegisterNumber"
+                      className="block text-sm font-medium text-gray-700 mb-2"
+                    >
+                      شماره ثبت شرکت
+                    </label>
+                    <div className="relative">
+                      <input
+                        id="companyRegisterNumber"
+                        name="companyRegisterNumber"
+                        type="text"
+                        required
+                        value={formData.companyRegisterNumber}
+                        onChange={handleCompanyRegisterNumberChange}
+                        className={
+                          "w-full px-4 pr-12 py-3 border rounded-lg border-gray-300"
+                        }
+                        placeholder="شماره ثبت  شرکت خود را وارد کنید"
+                      />
+                      <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                        <GoOrganization className="size-5 text-gray-400" />
+                      </div>
+                    </div>
+                  </motion.div>
+
+                  {/* User role field */}
+                  <motion.div
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.3 }}
+                  >
+                    <label
+                      htmlFor="userRole"
+                      className="block text-sm font-medium text-gray-700 mb-2"
+                    >
+                      سِمت فرد ثبت نام کننده
+                    </label>
+                    <div className="relative">
+                      <input
+                        id="userRole"
+                        name="userRole"
+                        type="text"
+                        required
+                        value={formData.userRole}
+                        onChange={handleUserRoleChange}
+                        className={
+                          "w-full px-4 pr-12 py-3 border rounded-lg border-gray-300"
+                        }
+                        placeholder="سِمت خود را وارد کنید"
+                      />
+                      <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                        <HiOutlineUser className="size-5 text-gray-400" />
+                      </div>
+                    </div>
+                  </motion.div>
+                </>
+              ) : (
+                ""
+              )}
+
+              {/* Password field */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.4 }}
+              >
+                <label
+                  htmlFor="password"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  رمز عبور
+                </label>
+                <div className="relative">
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2 z-[1]">
+                    <HiOutlineLockClosed className="size-5 text-gray-400" />
+                  </div>
+
+                  <input
+                    id="password"
+                    name="password"
+                    type={showPassword ? "text" : "password"}
+                    required
+                    value={formData.password}
+                    onChange={handlePasswordChange}
+                    className="w-full placeholder:text-right py-3 px-10 border border-gray-300 rounded-lg"
+                    placeholder="رمز عبور خود را وارد کنید"
+                    dir="ltr"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="cursor-pointer absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                  >
+                    {showPassword ? (
+                      <HiOutlineEye className="size-5" />
+                    ) : (
+                      <HiOutlineEyeOff className="size-5" />
+                    )}
+                  </button>
+                </div>
+              </motion.div>
+
+              {/* Repeat password field */}
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.5 }}
+              >
+                <label
+                  htmlFor="repeatPassword"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  تکرار رمز عبور
+                </label>
+                <div className="relative">
+                  <div className="absolute right-3 top-1/2 transform -translate-y-1/2 z-[1]">
+                    <HiOutlineLockClosed className="size-5 text-gray-400" />
+                  </div>
+
+                  <input
+                    id="repeatPassword"
+                    name="repeatPassword"
+                    type={showRepeatPassword ? "text" : "password"}
+                    required
+                    value={formData.repeatPassword}
+                    onChange={handlePasswordChange}
+                    className="w-full placeholder:text-right py-3 px-10 border border-gray-300 rounded-lg"
+                    placeholder="رمز عبور خود را تکرار کنید"
+                    dir="ltr"
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => setShowRepeatPassword(!showRepeatPassword)}
+                    className="cursor-pointer absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                  >
+                    {showRepeatPassword ? (
+                      <HiOutlineEye className="size-5" />
+                    ) : (
+                      <HiOutlineEyeOff className="size-5" />
+                    )}
+                  </button>
+                </div>
+                {passwordError && (
+                  <p className="text-red-500 text-sm mt-1">{passwordError}</p>
+                )}
+                {!passwordError &&
+                  formData.password &&
+                  formData.repeatPassword &&
+                  formData.password === formData.repeatPassword && (
+                    <p className="text-green-600 text-sm mt-1 flex items-center">
+                      <svg
+                        className="w-4 h-4 ml-1"
+                        fill="currentColor"
+                        viewBox="0 0 20 20"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                      رمز عبور مطابقت دارد
+                    </p>
+                  )}
+              </motion.div>
+            </div>
 
             {/* Captcha */}
             <motion.div
@@ -732,7 +735,7 @@ export default function RegisterPage() {
                   type="text"
                   value={userCaptchaInput}
                   onChange={(e) => setUserCaptchaInput(e.target.value)}
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg"
+                  className="w-full placeholder:text-right px-4 py-3 border border-gray-300 rounded-lg"
                   placeholder="کد نمایش داده شده را وارد کنید"
                   dir="ltr"
                 />
