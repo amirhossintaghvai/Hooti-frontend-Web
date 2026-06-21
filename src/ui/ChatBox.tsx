@@ -16,18 +16,54 @@ interface ButtonFloatProps {
   icon?: React.ReactNode;
 }
 
+interface ChatMessage {
+  text: string;
+  sender: "user" | "bot";
+  time: string;
+  fileUrl?: string;
+  audioUrl?: string;
+}
+
+interface ChatboxWebhookResponse {
+  "نوع درخواست"?: "out chatbox" | string;
+  "یوزر"?: string;
+  "متن"?: string;
+  "تایم"?: string;
+}
+
+const getMessageId = () => {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+    return crypto.randomUUID();
+  }
+
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+};
+
+const getDisplayTime = (date: Date) => {
+  const validDate = Number.isNaN(date.getTime()) ? new Date() : date;
+
+  return validDate.toLocaleTimeString("fa-IR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+};
+
+const getChatboxUser = () => {
+  const storageKey = "hootibot-chatbox-user";
+  const currentUser = localStorage.getItem(storageKey);
+
+  if (currentUser) return currentUser;
+
+  const newUser = `user-${getMessageId()}`;
+  localStorage.setItem(storageKey, newUser);
+
+  return newUser;
+};
+
 const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
   const [openChat, setOpenChat] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
-  const [messages, setMessages] = useState<
-    {
-      text: string;
-      sender: "user" | "bot";
-      time: string;
-      fileUrl?: string;
-      audioUrl?: string;
-    }[]
-  >([
+  const [messages, setMessages] = useState<ChatMessage[]>([
     { text: "سلام چطور می‌تونم بهتون کمک کنم؟", sender: "bot", time: "۲۱:۰۰" },
   ]);
   const [inputValue, setInputValue] = useState("");
@@ -103,18 +139,54 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
     setIsFullScreen((prev) => !prev);
   };
 
-  const handleSend = () => {
-    if (inputValue.trim() === "") return;
+  const handleSend = async () => {
+    const text = inputValue.trim();
+    if (text === "") return;
+
     const now = new Date();
-    const time = now.toLocaleTimeString("fa-IR", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    setMessages((prev) => [
-      ...prev,
-      { text: inputValue, sender: "user", time },
-    ]);
+    const time = getDisplayTime(now);
+    const messageId = getMessageId();
+
+    setMessages((prev) => [...prev, { text, sender: "user", time }]);
     setInputValue("");
+
+    try {
+      const response = await fetch("/api/chatbox", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          "نوع درخواست": "مسیج",
+          "یوزر": getChatboxUser(),
+          "مسیج آیدی": messageId,
+          "متن": text,
+          "تایم": now.toISOString(),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Chatbox webhook request failed.");
+      }
+
+      const data = (await response.json()) as ChatboxWebhookResponse;
+      const botText = data["متن"]?.trim();
+
+      if (!botText) return;
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          text: botText,
+          sender: "bot",
+          time: data["تایم"]
+            ? getDisplayTime(new Date(data["تایم"]))
+            : getDisplayTime(new Date()),
+        },
+      ]);
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   const handleAttachClick = () => fileInputRef.current?.click();
@@ -124,10 +196,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
     if (!file) return;
     const fileUrl = URL.createObjectURL(file);
     const now = new Date();
-    const time = now.toLocaleTimeString("fa-IR", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    const time = getDisplayTime(now);
     setMessages((prev) => [
       ...prev,
       { text: file.name, sender: "user", time, fileUrl },
@@ -154,10 +223,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
         const audioBlob = new Blob(audioChunks.current, { type: "audio/webm" });
         const audioUrl = URL.createObjectURL(audioBlob);
         const now = new Date();
-        const time = now.toLocaleTimeString("fa-IR", {
-          hour: "2-digit",
-          minute: "2-digit",
-        });
+        const time = getDisplayTime(now);
 
         setMessages((prev) => [
           ...prev,
@@ -168,7 +234,7 @@ const ChatBox: React.FC<ButtonFloatProps> = ({ icon }) => {
       recorder.start();
       setMediaRecorder(recorder);
       setIsRecording(true);
-    } catch (err) {
+    } catch {
       alert("دسترسی به میکروفون داده نشد!");
     }
   };
